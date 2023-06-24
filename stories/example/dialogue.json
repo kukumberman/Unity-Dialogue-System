@@ -1,0 +1,93 @@
+{
+    "startNode": "Start screen",
+    "variables": {
+        "characters": [
+        	{
+                "id": "welcome",
+                "title": "Hello, World!",
+                "avatar": {
+                    "Source": "images/video-game_1f3ae.png",
+                    "LocationType": "File",
+                }
+            },
+            {
+                "id": "developer",
+                "title": "From: Developer",
+                "avatar": {
+                    "Source": "images/kukumberman.png",
+                    "LocationType": "File",
+                }
+            },
+            {
+                "id": "unknown",
+                "title": "From: Unknown.",
+                "avatar": {
+                    "Source": "images/disguised-face_1f978.png",
+                    "LocationType": "File",
+                }
+            }
+        ]
+    },
+    "nodes": [
+        {
+            "pid": "1",
+            "id": "Start screen",
+            "text": "<b>Greetings!</b>\n\nThis game showcases interactive story with multiple choises.\n\n[[Continue|Demo message]]",
+            "tags": "chat:welcome"
+        },
+        {
+            "pid": "2",
+            "id": "Demo message",
+            "text": "I hope you will enjoy this <b>tech demo</b>!\n\n[[Play game|Start new game]]",
+            "tags": "chat:developer"
+        },
+        {
+            "pid": "3",
+            "id": "Start new game",
+            "text": "Hello!\n\nYou can select one of the choises to continue with different story.\n\n[[Take apple|Option 1]]\n[[Take hamburger|Option 2]]\n[[Option 3|Quiz info]]",
+            "tags": "chat:unknown"
+        },
+        {
+            "pid": "3",
+            "id": "Option 1",
+            "text": "Thats a great choice!\n\n<x-img src='images/red-apple_1f34e.png'></x-img>\n\nApples are an incredibly nutritious fruit that offers multiple health benefits.\n\nApples may also promote weight loss and improve gut and brain health.\n\n[[End]]\n[[Go back|Start new game]]",
+            "tags": "chat:unknown"
+        },
+        {
+            "pid": "4",
+            "id": "Option 2",
+            "text": "Not a good option..\n\n<x-img src='images/hamburger_1f354.png'></x-img>\n\nScience says that junk foods are full of calories, fat and excess sodium and having it even once can be bad for your health.\n\n[[End]]\n[[Go back|Start new game]]",
+            "tags": "chat:unknown"
+        },
+        {
+        	"pid": "10",
+            "id": "Quiz info",
+            "text": "Lets take a quiz!\n\n(Actually it is not ready yet)\n\n[[Okay|m1-1]]",
+            "tags": "chat:unknown"
+        },
+        {
+            "pid": "11",
+            "id": "m1-1",
+            "text": "",
+            "tags": "quiz:1 success:m1-end failed:m1a-end"
+        },
+        {
+            "pid": "12",
+            "id": "m1a-end",
+            "text": "Quiz failed\n\n[[Try again|m1-1]]",
+            "tags": "chat:unknown"
+        },
+        {
+            "pid": "13",
+            "id": "m1-end",
+            "text": "Quiz success\n\n[[End]]",
+            "tags": "chat:unknown"
+        },
+        {
+            "pid": "5",
+            "id": "End",
+            "text": "<b>You completed the game!</b>\n\nFree free to suggest any ideas.",
+            "tags": "chat:developer"
+        }
+    ]
+}
