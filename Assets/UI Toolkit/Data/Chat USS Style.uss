@@ -1,0 +1,96 @@
+:root {
+    --chat-background-color: rgb(220, 64, 93);
+    --profile-image-size: 150px;
+    --profile-name-font-size: 50px;
+    --text-element-font-size: 45px;
+    --text-element-margin-y: 20px;
+    --choice-button-color: rgb(68, 41, 214);
+    --choice-button-border-width: 6px;
+    --choice-button-border-radius: 10px;
+    --choice-button-font-size: 50px;
+    --choice-button-font-size-hover: 55px;
+}
+
+.chat-background {
+    width: 100%;
+    height: 100%;
+    background-color: var(--chat-background-color);
+}
+
+.profile-container {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    margin-left: 50px;
+    margin-right: 50px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.profile-image {
+    background-image: url('project://database/Assets/Sprites/avatar.png');
+    width: var(--profile-image-size);
+    height: var(--profile-image-size);
+}
+
+.profile-name {
+    font-size: var(--profile-name-font-size);
+    margin-left: 25px;
+}
+
+.delimiter {
+    background-color: rgba(0, 0, 0, 0.25);
+    width: 100%;
+    height: 4px;
+}
+
+.text-container {
+    margin-top: 25px;
+    margin-bottom: 50px;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.text-element {
+    white-space: normal;
+    font-size: var(--text-element-font-size);
+    margin-top: var(--text-element-margin-y);
+    margin-bottom: var(--text-element-margin-y);
+}
+
+.choices {
+    justify-content: center;
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: 50px;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.choice-button {
+    width: auto;
+    min-width: 100%;
+    height: 150px;
+    white-space: normal;
+    font-size: var(--choice-button-font-size);
+    -unity-font-style: bold;
+    margin-bottom: 50px;
+    background-color: rgba(228, 228, 228, 0);
+    color: var(--choice-button-color);
+    border-left-color: var(--choice-button-color);
+    border-right-color: var(--choice-button-color);
+    border-top-color: var(--choice-button-color);
+    border-bottom-color: var(--choice-button-color);
+    border-left-width: var(--choice-button-border-width);
+    border-right-width: var(--choice-button-border-width);
+    border-top-width: var(--choice-button-border-width);
+    border-bottom-width: var(--choice-button-border-width);
+    border-top-left-radius: var(--choice-button-border-radius);
+    border-bottom-left-radius: var(--choice-button-border-radius);
+    border-top-right-radius: var(--choice-button-border-radius);
+    border-bottom-right-radius: var(--choice-button-border-radius);
+}
+
+.choice-button:hover {
+    font-size: var(--choice-button-font-size-hover);
+}

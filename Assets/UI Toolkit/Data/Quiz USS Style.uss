@@ -1,0 +1,68 @@
+:root {
+    --quiz-background-color: rgb(255, 128, 64);
+    --color-red: rgb(255, 0, 0);
+    --color-green: rgb(0, 255, 0);
+    --vote-button-border-width: 6px;
+    --vote-button-border-radius: 10px;
+}
+
+.quiz-background {
+    width: 100%;
+    height: 100%;
+    background-color: var(--quiz-background-color);
+}
+
+.vote-button-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.vote-button {
+    width: 300px;
+    height: 100px;
+    font-size: 70px;
+    border-top-left-radius: var(--vote-button-border-radius);
+    border-bottom-left-radius: var(--vote-button-border-radius);
+    border-top-right-radius: var(--vote-button-border-radius);
+    border-bottom-right-radius: var(--vote-button-border-radius);
+}
+
+.vote-button-solid {
+    color: white;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.vote-button-solid-yes {
+    background-color: var(--color-green);
+}
+
+.vote-button-solid-no {
+    background-color: var(--color-red);
+}
+
+.vote-button-outline {
+    background-color: white;
+    border-left-width: var(--vote-button-border-width);
+    border-right-width: var(--vote-button-border-width);
+    border-top-width: var(--vote-button-border-width);
+    border-bottom-width: var(--vote-button-border-width);
+}
+
+.vote-button-outline-yes {
+    color: var(--color-green);
+    border-left-color: var(--color-green);
+    border-right-color: var(--color-green);
+    border-top-color: var(--color-green);
+    border-bottom-color: var(--color-green);
+}
+
+.vote-button-outline-no {
+    color: var(--color-red);
+    border-left-color: var(--color-red);
+    border-right-color: var(--color-red);
+    border-top-color: var(--color-red);
+    border-bottom-color: var(--color-red);
+}

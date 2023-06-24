@@ -1,0 +1,33 @@
+:root {
+    --opacity-transition-duration: 0.3s;
+    --card-border-radius: 10px;
+}
+
+.animated-opacity {
+    transition-property: opacity;
+    transition-duration: var(--opacity-transition-duration);
+}
+
+.card-center {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    background-color: white;
+    width: 890px;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 100px;
+    margin-bottom: 100px;
+    border-top-left-radius: var(--card-border-radius);
+    border-bottom-left-radius: var(--card-border-radius);
+    border-top-right-radius: var(--card-border-radius);
+    border-bottom-right-radius: var(--card-border-radius);
+}

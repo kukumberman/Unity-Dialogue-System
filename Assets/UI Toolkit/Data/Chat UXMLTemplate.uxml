@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Data/Chat%20USS%20Style.uss?fileID=7433441132597879392&amp;guid=86d58f15f9fcc8e4b8f34d6180b82f1b&amp;type=3#Chat USS Style" />
+    <Style src="project://database/Assets/UI%20Toolkit/Data/Shared%20USS%20Style.uss?fileID=7433441132597879392&amp;guid=ea0d785633135b848b9c2d5ce36caabf&amp;type=3#Shared USS Style" />
+    <ui:VisualElement name="chat" style="width: 100%; height: 100%;">
+        <ui:VisualElement name="background" class="chat-background">
+            <ui:VisualElement name="card-center" class="card-center">
+                <ui:VisualElement name="card" class="card">
+                    <ui:VisualElement name="profile-container" class="profile-container">
+                        <ui:VisualElement name="profile-image" class="profile-image" style="background-image: url(&apos;project://database/Assets/Sprites/avatar.png&apos;);" />
+                        <ui:Label text="From: Lorem ipsum" name="profile-name" class="profile-name" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="upper-delimiter" class="delimiter" />
+                    <ui:VisualElement name="text-container" class="text-container">
+                        <ui:Label text="&lt;b&gt;Re: Lorem ipsum dolor sit amet&lt;/b&gt;" class="text-element" />
+                        <ui:Label text="Amet nisl purus in" class="text-element" />
+                        <ui:Label text="Aliquam ultrices sagittis orci a scelerisque purus semper" class="text-element" />
+                        <ui:Label text="Integer eget aliquet nibh praesent tristique magna sit amet purus gravida quis" class="text-element" />
+                        <ui:Label text="Molestie a iaculis at" class="text-element" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="choices-container" class="choices" style="margin-bottom: 0;">
+                        <ui:Button text="Cursus turpis massa" class="choice-button" />
+                        <ui:Button text="Bibendum est ultricies" class="choice-button" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
