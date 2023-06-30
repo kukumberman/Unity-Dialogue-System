@@ -1,0 +1,150 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using Cysharp.Threading.Tasks;
+
+public sealed class ManifestManager
+{
+    private Manifest _manifest;
+
+    private IPathResolver _pathResolver = null;
+    private IResourceLoader _loader = null;
+
+    public ManifestManager()
+    {
+        Setup();
+    }
+
+    private void Setup()
+    {
+        if (
+            Application.platform == RuntimePlatform.WindowsPlayer
+            || Application.platform == RuntimePlatform.WindowsEditor
+        )
+        {
+            _pathResolver = new FilePathResolver(Application.dataPath);
+            _loader = new FileLoader();
+        }
+        else if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            _pathResolver = new WebPathResolver(Application.dataPath);
+            _loader = new WebResourceLoader();
+        }
+        else
+        {
+            throw new Exception($"Unsupported platform - {Application.platform}");
+        }
+    }
+
+    public async UniTask<Dialogue> LoadStory(string storyName)
+    {
+        var pathToManifest = _pathResolver.ResolveManifestPath(storyName);
+        await _loader.DownloadBytesAsync(pathToManifest);
+        if (!_loader.Ok())
+        {
+            // todo: custom error
+            throw new Exception($"Failed to load manifest at {pathToManifest}");
+        }
+
+        var manifestJson = _loader.Text();
+
+        _manifest = new Manifest(pathToManifest);
+        _manifest.LoadFromJson(manifestJson);
+        Debug.Log(_manifest.Data.Name);
+
+        var pathToDialogueJson = _pathResolver.ResolveRelativePathToManifest(
+            pathToManifest,
+            _manifest.Data.PathToDialogue
+        );
+        await _loader.DownloadBytesAsync(pathToDialogueJson);
+        if (!_loader.Ok())
+        {
+            // todo: custom error
+            throw new Exception($"Failed to load dialogue at {pathToDialogueJson}");
+        }
+
+        var dialogueJson = _loader.Text();
+
+        var parser = new DialogueNodeParser();
+        parser.DefineElementFactory("x-img", () => new ImageElement());
+
+        var reader = new DialogueReader(parser);
+        var dialogue = reader.Read(dialogueJson);
+        return dialogue;
+    }
+
+    public string ResolveImageFullPath(string source)
+    {
+        return _pathResolver.ResolveRelativePathToManifest(
+            _manifest.PathToManifest,
+            _manifest.Data.PathToImages,
+            source
+        );
+    }
+
+    public async UniTask<AssetCache<Sprite>> PreloadImages(Dialogue dialogue)
+    {
+        var imageElements = new List<ImageElement>();
+
+        foreach (var node in dialogue.Nodes)
+        {
+            foreach (var element in node.BodyElements)
+            {
+                if (element is ImageElement imageElement)
+                {
+                    imageElements.Add(imageElement);
+                }
+            }
+        }
+
+        imageElements.AddRange(dialogue.VariableStorage.characters.Select(c => c.Avatar));
+
+        var imageSources = new List<string>(imageElements.Select(element => element.Source));
+
+        var spriteResources = await UniTask.WhenAll(imageSources.Select(LoadSpriteAsync));
+        var cache = new AssetCache<Sprite>(
+            (sprite) =>
+            {
+                UnityEngine.Object.Destroy(sprite.texture);
+                UnityEngine.Object.Destroy(sprite);
+            },
+            spriteResources
+        );
+
+        return cache;
+    }
+
+    private async UniTask<LoadedAsset<Sprite>> LoadSpriteAsync(string source)
+    {
+        var asset = new LoadedAsset<Sprite>
+        {
+            Source = source,
+            FullPath = ResolveImageFullPath(source),
+            Value = null,
+        };
+
+        await _loader.DownloadBytesAsync(asset.FullPath);
+
+        if (!_loader.Ok())
+        {
+            Debug.LogWarning($"Failed to load texture at {asset.FullPath}");
+            return asset;
+        }
+
+        var texture = new Texture2D(1, 1);
+        if (!texture.LoadImage(_loader.Data, true))
+        {
+            Debug.LogWarning($"Failed to create texture from {asset.FullPath}");
+            return asset;
+        }
+
+        var sprite = Sprite.Create(
+            texture,
+            new Rect(0, 0, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f)
+        );
+        asset.Value = sprite;
+        return asset;
+    }
+}

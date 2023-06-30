@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using System.IO;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 
 public sealed class SerializedManifest
 {
@@ -11,29 +9,16 @@ public sealed class SerializedManifest
 
 public sealed class Manifest
 {
-    public string PathToManifest;
+    public readonly string PathToManifest;
     public SerializedManifest Data;
 
-    public void LoadFromFile(string pathToManifest)
+    public Manifest(string pathToManifest)
     {
         PathToManifest = pathToManifest;
-        var json = File.ReadAllText(pathToManifest);
-        Data = JsonConvert.DeserializeObject<SerializedManifest>(json);
     }
 
-    public string ResolvePath(params string[] paths)
+    public void LoadFromJson(string json)
     {
-        if (Path.IsPathRooted(paths[0]))
-        {
-            return Path.GetFullPath(Path.Combine(paths));
-        }
-
-        var manifestDirectory = Path.GetDirectoryName(PathToManifest);
-
-        var pathsList = new List<string>();
-        pathsList.Add(manifestDirectory);
-        pathsList.AddRange(paths);
-
-        return Path.GetFullPath(Path.Combine(pathsList.ToArray()));
+        Data = JsonConvert.DeserializeObject<SerializedManifest>(json);
     }
 }
