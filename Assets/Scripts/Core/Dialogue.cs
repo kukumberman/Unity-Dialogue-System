@@ -7,7 +7,7 @@ public sealed class Dialogue
 
     public string StartNodeId;
     public string CurrentNodeId;
-    public DialogueStorage VariableStorage;
+    public DialogueStorage CustomData;
 
     private List<RuntimeNode> _nodes = new();
     private Stack<string> _history = new();

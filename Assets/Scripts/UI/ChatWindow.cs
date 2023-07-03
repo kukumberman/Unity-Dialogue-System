@@ -113,11 +113,11 @@ public sealed class ChatWindow : BaseWindow
     {
         var tag = node.Tags[0];
         var characterName = tag.Split(":")[1];
-        var character = _dialogue.VariableStorage.characters.Find(c => c.Id == characterName);
 
-        var profileSprite = LoadSprite(character.Avatar);
+        GetProfileDisplayData(characterName, out var profileSprite, out var profileText);
+
         _profileImage.style.backgroundImage = new StyleBackground(profileSprite);
-        _txtProfileName.text = character.Title;
+        _txtProfileName.text = profileText;
 
         for (int i = 0; i < node.BodyElements.Count; i++)
         {
@@ -145,6 +145,31 @@ public sealed class ChatWindow : BaseWindow
             var button = CreateChoiceButton(choice);
             _choiceEntriesContainer.Add(button);
         }
+    }
+
+    private void GetProfileDisplayData(string characterName, out Sprite profileSprite, out string profileText)
+    {
+        profileSprite = UndefinedSprite;
+        profileText = "[Not found]";
+
+        if (_dialogue.CustomData == null)
+        {
+            return;
+        }
+
+        var character = _dialogue.CustomData.characters.Find(c => c.Id == characterName);
+
+        if (character == null)
+        {
+            return;
+        }
+
+        var loadedSprite = LoadSprite(character.Avatar);
+        if (loadedSprite != null)
+        {
+            profileSprite = loadedSprite;
+        }
+        profileText = character.Title;
     }
 
     // todo: separate class

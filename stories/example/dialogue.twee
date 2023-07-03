@@ -1,0 +1,126 @@
+:: StoryTitle
+Tech-Demo
+
+
+:: StoryData
+{
+  "ifid": "3A6CF701-0BD0-427F-AE3F-AF74F84A3198",
+  "format": "Harlowe",
+  "format-version": "3.3.5",
+  "start": "Start screen",
+  "tag-colors": {
+    "system:customData": "red",
+    "chat:welcome": "green",
+    "chat:developer": "purple",
+    "chat:narrator": "yellow",
+    "quiz": "blue"
+  },
+  "zoom": 0.6
+}
+
+
+:: * [system:customData] {"position":"900,250","size":"100,100"}
+{
+  "characters": [
+    {
+      "id": "welcome",
+      "title": "Hello, World!",
+      "avatar": {
+        "Source": "images/video-game_1f3ae.png",
+        "LocationType": "File",
+      }
+    },
+    {
+      "id": "developer",
+      "title": "From: Developer",
+      "avatar": {
+        "Source": "images/kukumberman.png",
+        "LocationType": "File",
+      }
+    },
+    {
+      "id": "narrator",
+      "title": "From: Narrator",
+      "avatar": {
+        "Source": "images/disguised-face_1f978.png",
+        "LocationType": "File",
+      }
+    }
+  ]
+}
+
+
+:: Demo message [chat:developer] {"position":"900,500","size":"100,100"}
+I hope you will enjoy this <b>tech demo</b>!
+
+[[Play game|Start new game]]
+
+
+:: End [chat:developer] {"position":"775,875","size":"100,100"}
+<b>You completed the game!</b>
+
+Feel free to suggest any ideas.
+
+
+:: Option apple [chat:narrator] {"position":"775,750","size":"100,100"}
+Thats a great choice!
+
+<x-img src="images/red-apple_1f34e.png"></x-img>
+
+Apples are an incredibly nutritious fruit that offers multiple health benefits.\n\nApples may also promote weight loss and improve gut and brain health.
+
+[[End]]
+[[Go back|Start new game]]
+
+
+:: Option hamburger [chat:narrator] {"position":"900,750","size":"100,100"}
+Not a good option..
+
+<x-img src="images/hamburger_1f354.png"></x-img>
+
+Science says that junk foods are full of calories, fat and excess sodium and having it even once can be bad for your health.
+
+[[End]]
+[[Go back|Start new game]]
+
+
+:: Quiz info [chat:narrator] {"position":"1025,750","size":"100,100"}
+Lets take a quiz!
+
+(Actually it is not ready yet)
+
+[[Okay|quiz 0]]
+
+
+:: Start new game [chat:narrator] {"position":"900,625","size":"100,100"}
+Hello!
+
+You can select one of the choices to continue with different story.
+
+[[Take apple|Option apple]]
+[[Take hamburger|Option hamburger]]
+[[Option 3|Quiz info]]
+
+
+:: Start screen [chat:welcome] {"position":"900,375","size":"100,100"}
+<b>Greetings!</b>
+
+This game showcases interactive story with multiple choices.
+
+[[Continue|Demo message]]
+
+
+:: quiz 0 [quiz] {"position":"1025,875","size":"100,100"}
+
+
+
+:: quiz 0 failed [chat:narrator] {"position":"1150,1000","size":"100,100"}
+Quiz failed
+
+[[Try again|quiz 0]]
+
+
+:: quiz 0 success [chat:narrator] {"position":"1025,1000","size":"100,100"}
+Quiz success
+
+[[End]]

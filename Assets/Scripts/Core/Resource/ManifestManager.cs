@@ -53,25 +53,37 @@ public sealed class ManifestManager
         _manifest.LoadFromJson(manifestJson);
         Debug.Log(_manifest.Data.Name);
 
-        var pathToDialogueJson = _pathResolver.ResolveRelativePathToManifest(
+        var pathToDialogueTextAsset = _pathResolver.ResolveRelativePathToManifest(
             pathToManifest,
             _manifest.Data.PathToDialogue
         );
-        await _loader.DownloadBytesAsync(pathToDialogueJson);
+        await _loader.DownloadBytesAsync(pathToDialogueTextAsset);
         if (!_loader.Ok())
         {
             // todo: custom error
-            throw new Exception($"Failed to load dialogue at {pathToDialogueJson}");
+            throw new Exception($"Failed to load dialogue at {pathToDialogueTextAsset}");
         }
 
-        var dialogueJson = _loader.Text();
+        var dialogueText = _loader.Text();
 
         var parser = new DialogueNodeParser();
         parser.DefineElementFactory("x-img", () => new ImageElement());
 
         var reader = new DialogueReader(parser);
-        var dialogue = reader.Read(dialogueJson);
-        return dialogue;
+
+        var fileExtension = pathToDialogueTextAsset.Substring(pathToDialogueTextAsset.LastIndexOf("."));
+
+        if (fileExtension == ".json")
+        {
+            return reader.FromJson(dialogueText);
+        }
+
+        if (fileExtension == ".twee" || fileExtension == ".tw")
+        {
+            return reader.FromTwee(dialogueText);
+        }
+
+        throw new Exception($"Unsupported story file format with extension {fileExtension}");
     }
 
     public string ResolveImageFullPath(string source)
@@ -98,7 +110,10 @@ public sealed class ManifestManager
             }
         }
 
-        imageElements.AddRange(dialogue.VariableStorage.characters.Select(c => c.Avatar));
+        if (dialogue.CustomData != null)
+        {
+            imageElements.AddRange(dialogue.CustomData.characters.Select(c => c.Avatar));
+        }
 
         var imageSources = new List<string>(imageElements.Select(element => element.Source));
 
@@ -139,11 +154,7 @@ public sealed class ManifestManager
             return asset;
         }
 
-        var sprite = Sprite.Create(
-            texture,
-            new Rect(0, 0, texture.width, texture.height),
-            new Vector2(0.5f, 0.5f)
-        );
+        var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
         asset.Value = sprite;
         return asset;
     }

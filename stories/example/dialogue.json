@@ -1,6 +1,6 @@
 {
     "startNode": "Start screen",
-    "variables": {
+    "customData": {
         "characters": [
         	{
                 "id": "welcome",

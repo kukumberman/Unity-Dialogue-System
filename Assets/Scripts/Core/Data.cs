@@ -15,7 +15,7 @@ public sealed class DialogueStorage
 public sealed class SerializedDialogue<T>
 {
     public string StartNode;
-    public T Variables;
+    public T CustomData;
     public List<SerializedNode> Nodes;
 }
 
