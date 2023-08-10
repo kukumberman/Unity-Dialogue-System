@@ -78,3 +78,6 @@ crashlytics-build.properties
 /[Aa]ssets/StreamingAssets/[Ss]tories/*
 /[Aa]ssets/StreamingAssets/[Ss]tories/**/*.meta
 !/[Aa]ssets/StreamingAssets/[Ss]tories/example
+
+# Ignore screenshots
+/[Ss]creenshots/*
