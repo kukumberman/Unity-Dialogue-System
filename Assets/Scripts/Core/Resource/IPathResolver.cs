@@ -25,7 +25,7 @@ public sealed class FilePathResolver : IPathResolver
 
     public string ResolveManifestPath(string storyName)
     {
-        var path = Path.Combine(_basePath, "..", "stories", storyName, "manifest.json");
+        var path = Path.Combine(_basePath, storyName, "manifest.json");
         return Path.GetFullPath(path);
     }
 
@@ -58,7 +58,7 @@ public sealed class WebPathResolver : IPathResolver
     public string ResolveManifestPath(string storyName)
     {
         var baseUri = new Uri(_basePath);
-        var manifestUri = new Uri(baseUri, Path.Combine("stories", storyName, "manifest.json"));
+        var manifestUri = new Uri(baseUri, Path.Combine(storyName, "manifest.json"));
         return manifestUri.AbsoluteUri;
     }
 

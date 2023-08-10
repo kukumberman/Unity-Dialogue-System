@@ -16,6 +16,11 @@ public sealed class ManifestManager
         Setup();
     }
 
+    public static string BasePath()
+    {
+        return System.IO.Path.Combine(Application.streamingAssetsPath, "stories");
+    }
+
     private void Setup()
     {
         if (
@@ -23,12 +28,12 @@ public sealed class ManifestManager
             || Application.platform == RuntimePlatform.WindowsEditor
         )
         {
-            _pathResolver = new FilePathResolver(Application.dataPath);
+            _pathResolver = new FilePathResolver(BasePath());
             _loader = new FileLoader();
         }
         else if (Application.platform == RuntimePlatform.WebGLPlayer)
         {
-            _pathResolver = new WebPathResolver(Application.dataPath);
+            _pathResolver = new WebPathResolver(BasePath());
             _loader = new WebResourceLoader();
         }
         else
@@ -123,8 +128,9 @@ public sealed class ManifestManager
         }
 
         imageSources.AddRange(imageElements.Select(element => element.Source));
+        var uniqueImages = new HashSet<string>(imageSources).ToArray();
 
-        var spriteResources = await UniTask.WhenAll(imageSources.Select(LoadSpriteAsync));
+        var spriteResources = await UniTask.WhenAll(uniqueImages.Select(LoadSpriteAsync));
         var cache = new AssetCache<Sprite>(
             (sprite) =>
             {

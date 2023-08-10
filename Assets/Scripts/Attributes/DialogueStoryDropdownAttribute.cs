@@ -20,7 +20,7 @@ public sealed class DialogueStoryDropdownAttributeDrawer : PropertyDrawer
     public DialogueStoryDropdownAttributeDrawer()
     {
         // todo: do not use hardcoded path
-        var path = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "stories"));
+        var path = ManifestManager.BasePath();
         if (!Directory.Exists(path))
         {
             _directories = new string[0];
