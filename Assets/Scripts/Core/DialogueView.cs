@@ -94,9 +94,9 @@ public sealed class DialogueView : MonoBehaviour
         var entry = _quizEntries[_quizAnswers.Count];
         var sprite = ChatWindow.LoadSprite(entry.ImageSource);
 
-        var n1 = _quizEntries.Count - _quizAnswers.Count;
+        var n1 = _quizAnswers.Count + 1;
         var n2 = _quizEntries.Count;
-        var bottomText = $"{n1} left ({n2} in total)";
+        var bottomText = $"{n1} / {n2}";
         _quizWindow.Display(sprite, bottomText);
         ShowQuizCardAsync();
     }

@@ -1,5 +1,5 @@
 {
     "Name": "Tech-Demo",
-    "PathToDialogue": "./dialogue.twee",
+    "PathToDialogue": "./dialogue.json",
     "PathToImages": "./"
 }

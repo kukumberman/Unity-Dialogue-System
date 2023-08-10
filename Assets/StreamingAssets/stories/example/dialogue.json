@@ -10,7 +10,7 @@
             {
                 "id": "developer",
                 "title": "From: Developer",
-                "avatar": "images/kukumberman.png"
+                "avatar": "images/nerd-face_1f913.png"
             },
             {
                 "id": "narrator",
@@ -45,7 +45,7 @@
         {
             "pid": "3",
             "id": "Start new game",
-            "text": "Hello!\n\nYou can select one of the choises to continue with different story.\n\n[[Take apple|Option apple]]\n[[Take hamburger|Option hamburger]]\n[[Option 3|Quiz info]]",
+            "text": "Hello!\n\nYou can select one of the choises to continue with different story.\n\n[[Take apple|Option apple]]\n[[Take hamburger|Option hamburger]]\n[[Take a quiz|Quiz info]]",
             "tags": "chat:narrator"
         },
         {
@@ -63,7 +63,7 @@
         {
             "pid": "10",
             "id": "Quiz info",
-            "text": "Lets take a quiz!\n\n(Actually it is not ready yet)\n\n[[Okay|quiz 0]]",
+            "text": "Lets take a quiz!\n\nYour task is to press <color=\"green\">Yes</color> button if you see healthy food.\n\nOtherwise press <color=\"red\"'>No</color>.\n\n[[Okay|quiz 0]]",
             "tags": "chat:narrator"
         },
         {
@@ -75,7 +75,7 @@
         {
             "pid": "12",
             "id": "quiz 0 failed",
-            "text": "Quiz failed\n\n[[Try again|quiz 0]]",
+            "text": "Quiz failed\n\n[[Read rules|Quiz info]]\n[[Try again|quiz 0]]",
             "tags": "chat:narrator"
         },
         {
@@ -87,7 +87,7 @@
         {
             "pid": "5",
             "id": "End",
-            "text": "<b>You completed the game!</b>\n\nFeel free to suggest any ideas.",
+            "text": "<b>You completed the game!</b>\n\nFeel free to suggest any ideas.\n\n[[Restart|Start screen]]",
             "tags": "chat:developer"
         }
     ]
