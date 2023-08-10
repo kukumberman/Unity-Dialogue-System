@@ -7,11 +7,11 @@
                 <ui:VisualElement name="card" class="card">
                     <ui:VisualElement style="width: 100%; height: 100%; align-items: center;">
                         <ui:VisualElement name="image" style="background-image: url(&apos;project://database/Assets/Sprites/quiz.png&apos;); width: 451px; height: 700px; margin-top: 100px;" />
+                        <ui:Label text="5 left (total 10)" name="label-queue-count" style="font-size: 75px; -unity-text-align: upper-center; margin-top: 50px; margin-bottom: 0;" />
                         <ui:VisualElement name="vote-button-container" class="vote-button-container">
                             <ui:Button text="NO" name="button-no" class="vote-button vote-button-solid vote-button-solid-no" />
                             <ui:Button text="YES" name="button-yes" class="vote-button vote-button-solid vote-button-solid-yes" />
                         </ui:VisualElement>
-                        <ui:Label text="5 left (total 10)" name="label-queue-count" style="font-size: 75px; -unity-text-align: upper-center; margin-bottom: 100px;" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

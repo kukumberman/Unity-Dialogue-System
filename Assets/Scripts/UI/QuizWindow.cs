@@ -54,8 +54,8 @@ public sealed class QuizWindow : BaseWindow
 
         var elements = new List<VisualElement>();
         elements.Add(_quizImage);
-        elements.Add(_voteButtonsContainer);
         elements.Add(_labelQueueCount);
+        elements.Add(_voteButtonsContainer);
 
         foreach (var element in elements)
         {
