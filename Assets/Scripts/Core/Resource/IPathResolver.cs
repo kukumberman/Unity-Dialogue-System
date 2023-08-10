@@ -57,8 +57,7 @@ public sealed class WebPathResolver : IPathResolver
 
     public string ResolveManifestPath(string storyName)
     {
-        var baseUri = new Uri(_basePath);
-        var manifestUri = new Uri(baseUri, Path.Combine(storyName, "manifest.json"));
+        var manifestUri = new Uri(Path.Combine(_basePath, "example", "manifest.json"));
         return manifestUri.AbsoluteUri;
     }
 
