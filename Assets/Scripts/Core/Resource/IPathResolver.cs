@@ -76,3 +76,35 @@ public sealed class WebPathResolver : IPathResolver
         return new Uri(manifestUri, Path.Combine(pathsList.ToArray())).AbsoluteUri;
     }
 }
+
+public sealed class AndroidPathResolver : IPathResolver
+{
+    private readonly string _basePath;
+
+    public AndroidPathResolver(string basePath)
+    {
+        _basePath = basePath;
+    }
+
+    public string ResolveManifestPath(string storyName)
+    {
+        var path = Path.Combine(_basePath, storyName, "manifest.json");
+        return path;
+    }
+
+    public string ResolveRelativePathToManifest(string pathToManifest, params string[] paths)
+    {
+        var manifestDirectory = pathToManifest.Substring(0, pathToManifest.LastIndexOf("/"));
+
+        var pathsList = new List<string>();
+        pathsList.Add(manifestDirectory);
+        pathsList.AddRange(paths);
+
+        var path = Path.Combine(pathsList.ToArray());
+
+        // todo: "../" is not supported
+        path = path.Replace("/./", "/");
+
+        return path;
+    }
+}

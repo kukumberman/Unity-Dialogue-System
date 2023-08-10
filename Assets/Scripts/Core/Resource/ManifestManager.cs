@@ -18,6 +18,8 @@ public sealed class ManifestManager
 
     public static string BasePath()
     {
+        // android - jar:file:///data/app/com.company.product/base.apk!/assets
+        // webgl - http://127.0.0.1:5500/StreamingAssets
         return System.IO.Path.Combine(Application.streamingAssetsPath, "stories");
     }
 
@@ -34,6 +36,11 @@ public sealed class ManifestManager
         else if (Application.platform == RuntimePlatform.WebGLPlayer)
         {
             _pathResolver = new WebPathResolver(BasePath());
+            _loader = new WebResourceLoader();
+        }
+        else if (Application.platform == RuntimePlatform.Android)
+        {
+            _pathResolver = new AndroidPathResolver(BasePath());
             _loader = new WebResourceLoader();
         }
         else
