@@ -25,26 +25,27 @@ Tech-Demo
     {
       "id": "welcome",
       "title": "Hello, World!",
-      "avatar": {
-        "Source": "images/video-game_1f3ae.png",
-        "LocationType": "File",
-      }
+      "avatar": "images/video-game_1f3ae.png"
     },
     {
       "id": "developer",
       "title": "From: Developer",
-      "avatar": {
-        "Source": "images/kukumberman.png",
-        "LocationType": "File",
-      }
+      "avatar": "images/kukumberman.png"
     },
     {
       "id": "narrator",
       "title": "From: Narrator",
-      "avatar": {
-        "Source": "images/disguised-face_1f978.png",
-        "LocationType": "File",
-      }
+      "avatar": "images/disguised-face_1f978.png"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz 0",
+      "randomize": true,
+      "entries": [
+        { "imageSource": "images/quiz/red-apple.png", "status": true },
+        { "imageSource": "images/quiz/hamburger.png", "status": false }
+      ]
     }
   ]
 }

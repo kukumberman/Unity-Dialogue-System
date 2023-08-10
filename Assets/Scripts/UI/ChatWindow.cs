@@ -10,8 +10,7 @@ public sealed class ChatWindow : BaseWindow
     public event Action<string> OnChoiceButtonClicked;
 
     // todo: remove it from here
-    public static Func<ImageElement, Sprite> LoadSprite;
-    public static Sprite UndefinedSprite;
+    public static Func<string, Sprite> LoadSprite;
 
     private float _delay;
     private Dialogue _dialogue;
@@ -22,7 +21,7 @@ public sealed class ChatWindow : BaseWindow
     private VisualElement _bodyEntriesContainer;
     private VisualElement _choiceEntriesContainer;
 
-    private bool _clickAllowed;
+    private bool _clickAllowed = true;
 
     public void Initialize(float delay, Dialogue dialogue)
     {
@@ -53,12 +52,12 @@ public sealed class ChatWindow : BaseWindow
 
         foreach (var element in elements)
         {
-            UIElementsExtensions.ChangeOpacity(element, 0);
+            WindowBehaviour.ChangeOpacity(element, 0);
         }
 
         foreach (var element in elements)
         {
-            AddAnimatedClass(element);
+            WindowBehaviour.AddAnimatedClass(element);
         }
 
         yield return null;
@@ -76,16 +75,16 @@ public sealed class ChatWindow : BaseWindow
         foreach (var element in elements)
         {
             yield return wait;
+            WindowBehaviour.ChangeOpacity(element, 1);
 
             element.RegisterCallbackOnce<TransitionEndEvent>(
                 (evt) =>
                 {
                     evt.StopPropagation();
                     var element = evt.target as VisualElement;
-                    RemoveAnimatedClass(element);
+                    WindowBehaviour.RemoveAnimatedClass(element);
                 }
             );
-            UIElementsExtensions.ChangeOpacity(element, 1);
         }
     }
 
@@ -147,9 +146,13 @@ public sealed class ChatWindow : BaseWindow
         }
     }
 
-    private void GetProfileDisplayData(string characterName, out Sprite profileSprite, out string profileText)
+    private void GetProfileDisplayData(
+        string characterName,
+        out Sprite profileSprite,
+        out string profileText
+    )
     {
-        profileSprite = UndefinedSprite;
+        profileSprite = LoadSprite("");
         profileText = "[Not found]";
 
         if (_dialogue.CustomData == null)
@@ -157,7 +160,7 @@ public sealed class ChatWindow : BaseWindow
             return;
         }
 
-        var character = _dialogue.CustomData.characters.Find(c => c.Id == characterName);
+        var character = _dialogue.CustomData.Characters.Find(c => c.Id == characterName);
 
         if (character == null)
         {
@@ -170,18 +173,6 @@ public sealed class ChatWindow : BaseWindow
             profileSprite = loadedSprite;
         }
         profileText = character.Title;
-    }
-
-    // todo: separate class
-    private static void AddAnimatedClass(VisualElement element)
-    {
-        element.AddToClassList("animated-opacity");
-    }
-
-    // todo: separate class
-    private static void RemoveAnimatedClass(VisualElement element)
-    {
-        element.RemoveFromClassList("animated-opacity");
     }
 
     private static Label CreateLabel(TextElement textElement)
@@ -197,13 +188,7 @@ public sealed class ChatWindow : BaseWindow
 
     private static VisualElement CreateImage(ImageElement imageElement)
     {
-        var sprite = LoadSprite(imageElement);
-
-        if (sprite == null)
-        {
-            Debug.LogWarning(imageElement.Source);
-            sprite = UndefinedSprite;
-        }
+        var sprite = LoadSprite(imageElement.Source);
 
         var element = new VisualElement();
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -15,6 +16,8 @@ public sealed class QuizWindow : BaseWindow
     private Button _btnYes;
     private Button _btnNo;
     private Label _labelQueueCount;
+
+    private bool _clickAllowed = true;
 
     public void Initialize(float delay)
     {
@@ -39,31 +42,72 @@ public sealed class QuizWindow : BaseWindow
         _btnNo.UnregisterCallback<ClickEvent>(NoButtonClickHandler);
     }
 
+    public void Display(Sprite sprite, string bottomText)
+    {
+        _quizImage.style.backgroundImage = new StyleBackground(sprite);
+        _labelQueueCount.text = bottomText;
+    }
+
     public IEnumerator ShowQuizCardRoutine()
     {
-        UIElementsExtensions.ChangeOpacity(_quizImage, 0);
-        UIElementsExtensions.ChangeOpacity(_voteButtonsContainer, 0);
-        UIElementsExtensions.ChangeOpacity(_labelQueueCount, 0);
+        _clickAllowed = false;
+
+        var elements = new List<VisualElement>();
+        elements.Add(_quizImage);
+        elements.Add(_voteButtonsContainer);
+        elements.Add(_labelQueueCount);
+
+        foreach (var element in elements)
+        {
+            WindowBehaviour.ChangeOpacity(element, 0);
+        }
+
+        foreach (var element in elements)
+        {
+            WindowBehaviour.AddAnimatedClass(element);
+        }
+
+        yield return null;
 
         var wait = new WaitForSeconds(_delay);
 
-        yield return wait;
-        UIElementsExtensions.ChangeOpacity(_quizImage, 1);
+        _voteButtonsContainer.RegisterCallbackOnce<TransitionEndEvent>(
+            (evt) =>
+            {
+                evt.StopPropagation();
+                _clickAllowed = true;
+            }
+        );
 
-        yield return wait;
-        UIElementsExtensions.ChangeOpacity(_voteButtonsContainer, 1);
+        foreach (var element in elements)
+        {
+            yield return wait;
+            WindowBehaviour.ChangeOpacity(element, 1);
 
-        yield return wait;
-        UIElementsExtensions.ChangeOpacity(_labelQueueCount, 1);
+            element.RegisterCallbackOnce<TransitionEndEvent>(
+                (evt) =>
+                {
+                    evt.StopPropagation();
+                    var element = evt.target as VisualElement;
+                    WindowBehaviour.RemoveAnimatedClass(element);
+                }
+            );
+        }
     }
 
     private void NoButtonClickHandler(ClickEvent evt)
     {
-        OnNoButtonClicked?.Invoke();
+        if (_clickAllowed)
+        {
+            OnNoButtonClicked?.Invoke();
+        }
     }
 
     private void YesButtonClickHandler(ClickEvent evt)
     {
-        OnYesButtonClicked?.Invoke();
+        if (_clickAllowed)
+        {
+            OnYesButtonClicked?.Invoke();
+        }
     }
 }

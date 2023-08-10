@@ -32,7 +32,6 @@ public sealed class DialogueLoader : MonoBehaviour
     {
         // todo: move to other class
         CreateErrorSprite();
-        ChatWindow.UndefinedSprite = _undefinedSprite;
         ChatWindow.LoadSprite = GetSprite;
     }
 
@@ -80,30 +79,14 @@ public sealed class DialogueLoader : MonoBehaviour
     }
 
     // todo: move to other class
-    private Sprite GetSprite(ImageElement imageElement)
+    private Sprite GetSprite(string key)
     {
-        if (imageElement.LocationType == ImageLocationType.Resource)
+        if (_spriteCache.TryGetValue(_manifestManager.ResolveImageFullPath(key), out var sprite))
         {
-            return Resources.Load<Sprite>(imageElement.Source);
+            return sprite;
         }
-        else if (imageElement.LocationType == ImageLocationType.File)
-        {
-            if (
-                _spriteCache.TryGetValue(
-                    _manifestManager.ResolveImageFullPath(imageElement.Source),
-                    out var sprite
-                )
-            )
-            {
-                return sprite;
-            }
-            return null;
-        }
-        else
-        {
-            Debug.LogWarning($"Unknown image location type {imageElement.LocationType}");
-            return null;
-        }
+
+        return _undefinedSprite;
     }
 
     public bool NavigateToNode(string id)

@@ -33,7 +33,7 @@ public class AssetCache<T>
     {
         asset = null;
 
-        if (_cacheMap.TryGetValue(key, out var resource))
+        if (_cacheMap.TryGetValue(key, out var resource) && resource.Value != null)
         {
             asset = resource.Value;
             return true;

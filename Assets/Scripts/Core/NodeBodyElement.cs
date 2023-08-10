@@ -51,32 +51,12 @@ public class XmlBodyElement : NodeBodyElement
 public sealed class ImageElement : XmlBodyElement
 {
     private static readonly string SrcAttributeName = "src";
-    private static readonly string LocationAttributeName = "location";
 
     public string Source;
-    public ImageLocationType LocationType;
 
     public override void FromElement(XElement element)
     {
         base.FromElement(element);
         Source = element.Attribute(SrcAttributeName).Value;
-        LocationType = ParseLocationType();
-    }
-
-    private ImageLocationType ParseLocationType()
-    {
-        var locationAttribute = _xmlElement.Attribute(LocationAttributeName);
-
-        var locationType = ImageLocationType.File;
-
-        if (
-            locationAttribute != null
-            && Enum.TryParse<ImageLocationType>(locationAttribute.Value, out var parsedLocationType)
-        )
-        {
-            locationType = parsedLocationType;
-        }
-
-        return locationType;
     }
 }

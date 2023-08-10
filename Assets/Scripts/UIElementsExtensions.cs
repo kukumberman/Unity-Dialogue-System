@@ -2,11 +2,6 @@
 
 public static class UIElementsExtensions
 {
-    public static void ChangeOpacity(VisualElement element, float value01)
-    {
-        element.style.opacity = new StyleFloat(value01);
-    }
-
     public static void RegisterCallbackOnce<TEventType>(
         this VisualElement element,
         EventCallback<TEventType> callback

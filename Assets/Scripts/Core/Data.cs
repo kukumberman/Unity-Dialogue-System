@@ -4,12 +4,26 @@ public sealed class Character
 {
     public string Id;
     public string Title;
-    public ImageElement Avatar;
+    public string Avatar;
+}
+
+public sealed class Quiz
+{
+    public string Id;
+    public bool Randomize;
+    public List<QuizEntry> Entries;
+}
+
+public sealed class QuizEntry
+{
+    public string ImageSource;
+    public bool Status;
 }
 
 public sealed class DialogueStorage
 {
-    public List<Character> characters;
+    public List<Character> Characters;
+    public List<Quiz> Quizzes;
 }
 
 public sealed class SerializedDialogue<T>
@@ -38,12 +52,6 @@ public sealed class RuntimeChoice
 {
     public string Text;
     public string Next;
-}
-
-public enum ImageLocationType
-{
-    File,
-    Resource,
 }
 
 public enum NodeJumpStatus

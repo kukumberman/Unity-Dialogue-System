@@ -25,12 +25,18 @@ public sealed class DialogueView : MonoBehaviour
     [SerializeField]
     private QuizWindow _quizWindow;
 
+    private VisualElement _root;
     private List<BaseWindow> _windows = new();
 
-    private string _quizId;
+    private Quiz _quiz;
+    private List<QuizEntry> _quizEntries;
+    private List<bool> _quizAnswers;
 
     private void Awake()
     {
+        _root = _document.rootVisualElement;
+        _root.Clear();
+
         _dialogueManager.OnDialogueLoaded += DialogueManager_OnDialogueLoaded;
 
         _windows.Add(_chatWindow);
@@ -46,15 +52,12 @@ public sealed class DialogueView : MonoBehaviour
 
     private void CreateWindows(Dialogue dialogue)
     {
-        var root = _document.rootVisualElement;
-        root.Clear();
-
-        _chatWindow.Create(root);
+        _chatWindow.Create(_root);
         _chatWindow.Initialize(_delay, dialogue);
         _chatWindow.RegisterCallback();
         _chatWindow.OnChoiceButtonClicked += ChatWindow_OnChoiceButtonClicked;
 
-        _quizWindow.Create(root);
+        _quizWindow.Create(_root);
         _quizWindow.Initialize(_delay);
         _quizWindow.RegisterCallback();
         _quizWindow.OnYesButtonClicked += QuizWindow_OnYesButtonClicked;
@@ -86,9 +89,47 @@ public sealed class DialogueView : MonoBehaviour
         }
     }
 
+    private void ShowNextQuizEntry()
+    {
+        var entry = _quizEntries[_quizAnswers.Count];
+        var sprite = ChatWindow.LoadSprite(entry.ImageSource);
+
+        var n1 = _quizEntries.Count - _quizAnswers.Count;
+        var n2 = _quizEntries.Count;
+        var bottomText = $"{n1} left ({n2} in total)";
+        _quizWindow.Display(sprite, bottomText);
+        ShowQuizCardAsync();
+    }
+
+    private void HandleQuizAnswer(bool userAnswer)
+    {
+        _quizAnswers.Add(userAnswer);
+
+        if (_quizAnswers.Count < _quizEntries.Count)
+        {
+            ShowNextQuizEntry();
+        }
+        else
+        {
+            var correct = true;
+
+            for (int i = 0; i < _quizEntries.Count; i++)
+            {
+                if (_quizAnswers[i] != _quizEntries[i].Status)
+                {
+                    correct = false;
+                    break;
+                }
+            }
+
+            var status = correct ? QUIZ_STATUS_SUCCESS : QUIZ_STATUS_FAILED;
+            NavigateToChatAfterQuiz(status);
+        }
+    }
+
     private void NavigateToChatAfterQuiz(string status)
     {
-        _dialogueManager.NavigateToNode($"quiz {_quizId} {status}");
+        _dialogueManager.NavigateToNode($"{_quiz.Id} {status}");
     }
 
     private void ChatWindow_OnChoiceButtonClicked(string id)
@@ -98,14 +139,12 @@ public sealed class DialogueView : MonoBehaviour
 
     private void QuizWindow_OnYesButtonClicked()
     {
-        // todo: quiz list navigation
-        NavigateToChatAfterQuiz(QUIZ_STATUS_SUCCESS);
+        HandleQuizAnswer(true);
     }
 
     private void QuizWindow_OnNoButtonClicked()
     {
-        // todo: quiz list navigation
-        NavigateToChatAfterQuiz(QUIZ_STATUS_FAILED);
+        HandleQuizAnswer(false);
     }
 
     private void Dialogue_OnTransitionToNode(RuntimeNode node)
@@ -120,9 +159,18 @@ public sealed class DialogueView : MonoBehaviour
         }
         else if (firstTag == "quiz")
         {
-            _quizId = node.Id.Split(" ")[1];
+            _quiz = _dialogueManager.ActiveDialogue.CustomData.Quizzes.Find(q => q.Id == node.Id);
+            _quizEntries = new(_quiz.Entries);
+            _quizAnswers = new();
+
+            if (_quiz.Randomize)
+            {
+                var seed = (int)System.DateTime.Now.Ticks;
+                _quizEntries.Shuffle(seed);
+            }
+
             SwitchToWindow(_quizWindow);
-            ShowQuizCardAsync();
+            ShowNextQuizEntry();
         }
         else
         {

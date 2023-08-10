@@ -71,7 +71,9 @@ public sealed class ManifestManager
 
         var reader = new DialogueReader(parser);
 
-        var fileExtension = pathToDialogueTextAsset.Substring(pathToDialogueTextAsset.LastIndexOf("."));
+        var fileExtension = pathToDialogueTextAsset.Substring(
+            pathToDialogueTextAsset.LastIndexOf(".")
+        );
 
         if (fileExtension == ".json")
         {
@@ -97,6 +99,8 @@ public sealed class ManifestManager
 
     public async UniTask<AssetCache<Sprite>> PreloadImages(Dialogue dialogue)
     {
+        var imageSources = new List<string>();
+
         var imageElements = new List<ImageElement>();
 
         foreach (var node in dialogue.Nodes)
@@ -112,10 +116,13 @@ public sealed class ManifestManager
 
         if (dialogue.CustomData != null)
         {
-            imageElements.AddRange(dialogue.CustomData.characters.Select(c => c.Avatar));
+            imageSources.AddRange(dialogue.CustomData.Characters.Select(c => c.Avatar));
+            imageSources.AddRange(
+                dialogue.CustomData.Quizzes.SelectMany(q => q.Entries.Select(e => e.ImageSource))
+            );
         }
 
-        var imageSources = new List<string>(imageElements.Select(element => element.Source));
+        imageSources.AddRange(imageElements.Select(element => element.Source));
 
         var spriteResources = await UniTask.WhenAll(imageSources.Select(LoadSpriteAsync));
         var cache = new AssetCache<Sprite>(
@@ -154,7 +161,11 @@ public sealed class ManifestManager
             return asset;
         }
 
-        var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+        var sprite = Sprite.Create(
+            texture,
+            new Rect(0, 0, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f)
+        );
         asset.Value = sprite;
         return asset;
     }
