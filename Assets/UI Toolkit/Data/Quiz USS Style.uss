@@ -1,7 +1,7 @@
 :root {
-    --quiz-background-color: rgb(255, 128, 64);
-    --color-red: rgb(255, 0, 0);
-    --color-green: rgb(0, 255, 0);
+    --quiz-background-color: #007bff;
+    --color-red: #dc3545;
+    --color-green: #28a745;
     --vote-button-border-width: 6px;
     --vote-button-border-radius: 10px;
 }
@@ -24,6 +24,8 @@
     width: 300px;
     height: 100px;
     font-size: 70px;
+    margin-left: 10px;
+    margin-right: 10px;
     border-top-left-radius: var(--vote-button-border-radius);
     border-bottom-left-radius: var(--vote-button-border-radius);
     border-top-right-radius: var(--vote-button-border-radius);
