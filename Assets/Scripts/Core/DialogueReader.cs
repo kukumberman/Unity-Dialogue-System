@@ -18,6 +18,7 @@ public sealed class DialogueReader
 
         var data = JsonConvert.DeserializeObject<SerializedDialogue<DialogueStorage>>(json);
 
+        dialogue.RawNodes.AddRange(data.Nodes);
         dialogue.StartNodeId = data.StartNode;
         dialogue.CustomData = data.CustomData;
 
@@ -54,6 +55,14 @@ public sealed class DialogueReader
             var runtimeNode = _parser.ParseNode(passage.Name, passage.Text);
             runtimeNode.Tags = new List<string>(passage.Tags);
             dialogue.Nodes.Add(runtimeNode);
+            dialogue.RawNodes.Add(
+                new SerializedNode
+                {
+                    Id = passage.Id,
+                    Tags = string.Join(" ", passage.Tags),
+                    Text = passage.Text,
+                }
+            );
         }
 
         return dialogue;

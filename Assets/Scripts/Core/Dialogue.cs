@@ -9,9 +9,11 @@ public sealed class Dialogue
     public string CurrentNodeId;
     public DialogueStorage CustomData;
 
+    private List<SerializedNode> _rawNodes = new();
     private List<RuntimeNode> _nodes = new();
     private Stack<string> _history = new();
 
+    public List<SerializedNode> RawNodes => _rawNodes;
     public List<RuntimeNode> Nodes => _nodes;
 
     public bool TryGetNode(string id, out RuntimeNode node)

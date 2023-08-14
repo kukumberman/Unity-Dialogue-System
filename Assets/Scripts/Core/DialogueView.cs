@@ -111,25 +111,20 @@ public sealed class DialogueView : MonoBehaviour
         }
         else
         {
-            var correct = true;
-
-            for (int i = 0; i < _quizEntries.Count; i++)
+            var correct = CompareQuizAnswers();
+            var status = correct ? QUIZ_STATUS_SUCCESS : QUIZ_STATUS_FAILED;
+            if (_dialogueManager.NavigateToNode($"{_quiz.Id} {status}"))
             {
-                if (_quizAnswers[i] != _quizEntries[i].Status)
-                {
-                    correct = false;
-                    break;
-                }
+                return;
             }
 
-            var status = correct ? QUIZ_STATUS_SUCCESS : QUIZ_STATUS_FAILED;
-            NavigateToChatAfterQuiz(status);
+            var currentRawNode = _dialogueManager.ActiveDialogue.RawNodes.Find(
+                node => node.Id == _dialogueManager.ActiveDialogue.CurrentNodeId
+            );
+            var ids = currentRawNode.Text.Split('\n');
+            var nodeId = ids[correct ? 0 : 1];
+            _dialogueManager.NavigateToNode(nodeId);
         }
-    }
-
-    private void NavigateToChatAfterQuiz(string status)
-    {
-        _dialogueManager.NavigateToNode($"{_quiz.Id} {status}");
     }
 
     private void ChatWindow_OnChoiceButtonClicked(string id)
@@ -178,5 +173,21 @@ public sealed class DialogueView : MonoBehaviour
                 $"Unknown tag \"{firstTag}\" when transition to node with id \"{node.Id}\""
             );
         }
+    }
+
+    private bool CompareQuizAnswers()
+    {
+        var correct = true;
+
+        for (int i = 0; i < _quizEntries.Count; i++)
+        {
+            if (_quizAnswers[i] != _quizEntries[i].Status)
+            {
+                correct = false;
+                break;
+            }
+        }
+
+        return correct;
     }
 }
