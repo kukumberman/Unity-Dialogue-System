@@ -17,6 +17,12 @@ public sealed class DialogueView : MonoBehaviour
     private float _delay;
 
     [SerializeField]
+    private bool _overrideQuizResult;
+
+    [SerializeField]
+    private bool _overridenQuizResult;
+
+    [SerializeField]
     private DialogueLoader _dialogueManager;
 
     [SerializeField]
@@ -111,7 +117,7 @@ public sealed class DialogueView : MonoBehaviour
         }
         else
         {
-            var correct = CompareQuizAnswers();
+            var correct = _overrideQuizResult ? _overridenQuizResult : CompareQuizAnswers();
             var status = correct ? QUIZ_STATUS_SUCCESS : QUIZ_STATUS_FAILED;
             if (_dialogueManager.NavigateToNode($"{_quiz.Id} {status}"))
             {
