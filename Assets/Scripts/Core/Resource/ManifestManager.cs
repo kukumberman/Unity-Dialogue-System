@@ -6,6 +6,7 @@ using Cysharp.Threading.Tasks;
 
 public sealed class ManifestManager
 {
+    private MyZipArchive _zipArchive;
     private Manifest _manifest;
 
     private IPathResolver _pathResolver = null;
@@ -51,6 +52,54 @@ public sealed class ManifestManager
 
     public async UniTask<Dialogue> LoadStory(string storyName)
     {
+        if (storyName.EndsWith(".zip"))
+        {
+            return await LoadStoryFromZip(storyName);
+        }
+
+        return await LoadStoryFromFile(storyName);
+    }
+
+    private async UniTask<Dialogue> LoadStoryFromZip(string storyName)
+    {
+        var pathToZip = _pathResolver.ResolveRelativePathToManifest(
+            _pathResolver.ResolveManifestPath(storyName),
+            ""
+        );
+        await _loader.DownloadBytesAsync(pathToZip);
+
+        // todo: crash on android
+        _zipArchive = MyZipArchive.FromBytes(_loader.Data);
+        _manifest = new Manifest("not_used");
+
+        var manifestEntry = _zipArchive.FindEntry("manifest.json");
+        if (manifestEntry == null)
+        {
+            // todo: custom error
+            throw new Exception($"Failed to load manifest from zip");
+        }
+
+        _manifest.LoadFromJson(manifestEntry.GetText());
+
+        // todo: read more at "ResolveImageFullPath"
+        if (_manifest.Data.PathToDialogue.StartsWith("./"))
+        {
+            _manifest.Data.PathToDialogue = _manifest.Data.PathToDialogue[2..];
+        }
+
+        var dialogueEntry = _zipArchive.FindEntry(_manifest.Data.PathToDialogue);
+        if (dialogueEntry == null)
+        {
+            // todo: custom error
+            throw new Exception($"Failed to load dialogue from zip");
+        }
+
+        var dialogueText = dialogueEntry.GetText();
+        return CreateDialogueFromText(dialogueText, _manifest.Data.PathToDialogue);
+    }
+
+    private async UniTask<Dialogue> LoadStoryFromFile(string storyName)
+    {
         var pathToManifest = _pathResolver.ResolveManifestPath(storyName);
         await _loader.DownloadBytesAsync(pathToManifest);
         if (!_loader.Ok())
@@ -78,6 +127,11 @@ public sealed class ManifestManager
 
         var dialogueText = _loader.Text();
 
+        return CreateDialogueFromText(dialogueText, pathToDialogueTextAsset);
+    }
+
+    private Dialogue CreateDialogueFromText(string dialogueText, string pathToDialogueTextAsset)
+    {
         var parser = new DialogueNodeParser();
         parser.DefineElementFactory("x-img", () => new ImageElement());
 
@@ -102,6 +156,14 @@ public sealed class ManifestManager
 
     public string ResolveImageFullPath(string source)
     {
+        if (_zipArchive != null)
+        {
+            // todo:
+            // handle case when "source" is just an image filename like "image.png"
+            // but image exists in relative folder like "./" + "./images" + "image.png"
+            return source;
+        }
+
         return _pathResolver.ResolveRelativePathToManifest(
             _manifest.PathToManifest,
             _manifest.Data.PathToImages,
@@ -159,16 +221,30 @@ public sealed class ManifestManager
             Value = null,
         };
 
-        await _loader.DownloadBytesAsync(asset.FullPath);
+        bool result;
+        byte[] bytes;
 
-        if (!_loader.Ok())
+        if (_zipArchive != null)
+        {
+            var imageEntry = _zipArchive.FindEntry(asset.FullPath);
+            result = imageEntry != null;
+            bytes = imageEntry != null ? imageEntry.Bytes : null;
+        }
+        else
+        {
+            await _loader.DownloadBytesAsync(asset.FullPath);
+            result = _loader.Ok();
+            bytes = _loader.Data;
+        }
+
+        if (!result)
         {
             Debug.LogWarning($"Failed to load texture at {asset.FullPath}");
             return asset;
         }
 
         var texture = new Texture2D(1, 1);
-        if (!texture.LoadImage(_loader.Data, true))
+        if (!texture.LoadImage(bytes, true))
         {
             Debug.LogWarning($"Failed to create texture from {asset.FullPath}");
             return asset;

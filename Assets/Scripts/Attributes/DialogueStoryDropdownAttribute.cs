@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 #if UNITY_EDITOR
@@ -19,18 +20,27 @@ public sealed class DialogueStoryDropdownAttributeDrawer : PropertyDrawer
 
     public DialogueStoryDropdownAttributeDrawer()
     {
-        // todo: do not use hardcoded path
+        var list = new List<string>();
+
         var path = ManifestManager.BasePath();
         if (!Directory.Exists(path))
         {
             _directories = new string[0];
             return;
         }
-        _directories = Directory.GetDirectories(path);
-        for (int i = 0; i < _directories.Length; i++)
+        var directories = Directory.GetDirectories(path);
+        for (int i = 0; i < directories.Length; i++)
         {
-            _directories[i] = Path.GetFileName(_directories[i]);
+            list.Add(Path.GetFileName(directories[i]));
         }
+
+        var files = Directory.GetFiles(path, "*.zip");
+        for (int i = 0; i < files.Length; i++)
+        {
+            list.Add(Path.GetFileName(files[i]));
+        }
+
+        _directories = list.ToArray();
     }
 
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
