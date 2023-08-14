@@ -23,8 +23,8 @@
                 "id": "quiz 0",
                 "randomize": true,
                 "entries": [
-                    { "imageSource": "images/quiz/red-apple.png", "status": true },
-                    { "imageSource": "images/quiz/hamburger.png", "status": false }
+                    { "imageSource": "images/quiz/red-apple_1.png", "status": true },
+                    { "imageSource": "images/quiz/hamburger_1.png", "status": false }
                 ]
             }
         ]
