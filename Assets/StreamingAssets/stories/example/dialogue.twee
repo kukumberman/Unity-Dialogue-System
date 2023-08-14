@@ -6,7 +6,7 @@ Tech-Demo
 {
   "ifid": "3A6CF701-0BD0-427F-AE3F-AF74F84A3198",
   "format": "Harlowe",
-  "format-version": "3.3.5",
+  "format-version": "3.3.6",
   "start": "Start screen",
   "tag-colors": {
     "system:customData": "red",
@@ -57,10 +57,12 @@ I hope you will enjoy this <b>tech demo</b>!
 [[Play game|Start new game]]
 
 
-:: End [chat:developer] {"position":"775,875","size":"100,100"}
+:: End [chat:developer] {"position":"600,1100","size":"100,100"}
 <b>You completed the game!</b>
 
 Feel free to suggest any ideas.
+
+[[Restart|Start screen]]
 
 
 :: Option apple [chat:narrator] {"position":"775,750","size":"100,100"}
@@ -68,7 +70,9 @@ Thats a great choice!
 
 <x-img src="images/red-apple_1f34e.png"></x-img>
 
-Apples are an incredibly nutritious fruit that offers multiple health benefits.\n\nApples may also promote weight loss and improve gut and brain health.
+Apples are an incredibly nutritious fruit that offers multiple health benefits.
+
+Apples may also promote weight loss and improve gut and brain health.
 
 [[End]]
 [[Go back|Start new game]]
@@ -88,7 +92,9 @@ Science says that junk foods are full of calories, fat and excess sodium and hav
 :: Quiz info [chat:narrator] {"position":"1025,750","size":"100,100"}
 Lets take a quiz!
 
-(Actually it is not ready yet)
+Your task is to press <color="green">Yes</color> button if you see healthy food.
+
+Otherwise press <color="red">No</color>.
 
 [[Okay|quiz 0]]
 
@@ -100,7 +106,7 @@ You can select one of the choices to continue with different story.
 
 [[Take apple|Option apple]]
 [[Take hamburger|Option hamburger]]
-[[Option 3|Quiz info]]
+[[Take a quiz|Quiz info]]
 
 
 :: Start screen [chat:welcome] {"position":"900,375","size":"100,100"}
@@ -118,6 +124,7 @@ This game showcases interactive story with multiple choices.
 :: quiz 0 failed [chat:narrator] {"position":"1150,1000","size":"100,100"}
 Quiz failed
 
+[[Read rules|Quiz info]]
 [[Try again|quiz 0]]
 
 
