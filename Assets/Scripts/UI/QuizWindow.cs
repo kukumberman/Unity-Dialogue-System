@@ -6,10 +6,15 @@ using UnityEngine.UIElements;
 
 public sealed class QuizWindow : BaseWindow
 {
+    private const string CORRECT_OPTION_FORMAT = "{0} *";
+    private const string YES = "YES";
+    private const string NO = "NO";
+
     public event Action OnYesButtonClicked;
     public event Action OnNoButtonClicked;
 
     private float _delay;
+    private bool _displayCorrectOption;
 
     private VisualElement _quizImage;
     private VisualElement _voteButtonsContainer;
@@ -19,9 +24,10 @@ public sealed class QuizWindow : BaseWindow
 
     private bool _clickAllowed = true;
 
-    public void Initialize(float delay)
+    public void Initialize(float delay, bool displayCorrectOption)
     {
         _delay = delay;
+        _displayCorrectOption = displayCorrectOption;
 
         _quizImage = _root.Q<VisualElement>("image");
         _voteButtonsContainer = _root.Q<VisualElement>("vote-button-container");
@@ -42,10 +48,12 @@ public sealed class QuizWindow : BaseWindow
         _btnNo.UnregisterCallback<ClickEvent>(NoButtonClickHandler);
     }
 
-    public void Display(Sprite sprite, string bottomText)
+    public void Display(Sprite sprite, string bottomText, bool status)
     {
         _quizImage.style.backgroundImage = new StyleBackground(sprite);
         _labelQueueCount.text = bottomText;
+        _btnYes.text = _displayCorrectOption && status ? string.Format(CORRECT_OPTION_FORMAT, YES) : YES;
+        _btnNo.text = _displayCorrectOption && !status ? string.Format(CORRECT_OPTION_FORMAT, NO) : NO;
     }
 
     public IEnumerator ShowQuizCardRoutine()

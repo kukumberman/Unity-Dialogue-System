@@ -23,6 +23,9 @@ public sealed class DialogueView : MonoBehaviour
     private bool _overridenQuizResult;
 
     [SerializeField]
+    private bool _displayCorrectOption;
+
+    [SerializeField]
     private DialogueLoader _dialogueManager;
 
     [SerializeField]
@@ -64,7 +67,7 @@ public sealed class DialogueView : MonoBehaviour
         _chatWindow.OnChoiceButtonClicked += ChatWindow_OnChoiceButtonClicked;
 
         _quizWindow.Create(_root);
-        _quizWindow.Initialize(_delay);
+        _quizWindow.Initialize(_delay, _displayCorrectOption);
         _quizWindow.RegisterCallback();
         _quizWindow.OnYesButtonClicked += QuizWindow_OnYesButtonClicked;
         _quizWindow.OnNoButtonClicked += QuizWindow_OnNoButtonClicked;
@@ -103,7 +106,7 @@ public sealed class DialogueView : MonoBehaviour
         var n1 = _quizAnswers.Count + 1;
         var n2 = _quizEntries.Count;
         var bottomText = $"{n1} / {n2}";
-        _quizWindow.Display(sprite, bottomText);
+        _quizWindow.Display(sprite, bottomText, entry.Status);
         ShowQuizCardAsync();
     }
 
