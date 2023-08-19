@@ -22,7 +22,7 @@
 
 .vote-button {
     width: 300px;
-    height: 100px;
+    height: 120px;
     font-size: 70px;
     margin-left: 10px;
     margin-right: 10px;
@@ -30,6 +30,10 @@
     border-bottom-left-radius: var(--vote-button-border-radius);
     border-top-right-radius: var(--vote-button-border-radius);
     border-bottom-right-radius: var(--vote-button-border-radius);
+}
+
+.vote-button:hover {
+    font-size: 80px;
 }
 
 .vote-button-solid {
