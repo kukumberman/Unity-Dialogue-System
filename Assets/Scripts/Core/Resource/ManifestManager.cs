@@ -72,7 +72,7 @@ public sealed class ManifestManager
         _zipArchive = MyZipArchive.FromBytes(_loader.Data);
         _manifest = new Manifest("not_used");
 
-        var manifestEntry = _zipArchive.FindEntry("manifest.json");
+        var manifestEntry = FindZipEntry(_zipArchive, "manifest.json");
         if (manifestEntry == null)
         {
             // todo: custom error
@@ -87,7 +87,7 @@ public sealed class ManifestManager
             _manifest.Data.PathToDialogue = _manifest.Data.PathToDialogue[2..];
         }
 
-        var dialogueEntry = _zipArchive.FindEntry(_manifest.Data.PathToDialogue);
+        var dialogueEntry = FindZipEntry(_zipArchive, _manifest.Data.PathToDialogue);
         if (dialogueEntry == null)
         {
             // todo: custom error
@@ -226,7 +226,7 @@ public sealed class ManifestManager
 
         if (_zipArchive != null)
         {
-            var imageEntry = _zipArchive.FindEntry(asset.FullPath);
+            var imageEntry = FindZipEntry(_zipArchive, asset.FullPath);
             result = imageEntry != null;
             bytes = imageEntry != null ? imageEntry.Bytes : null;
         }
@@ -257,5 +257,23 @@ public sealed class ManifestManager
         );
         asset.Value = sprite;
         return asset;
+    }
+
+    private static MyZipArchiveEntry FindZipEntry(MyZipArchive zipArchive, string name)
+    {
+        var entry = zipArchive.FindEntry(name);
+
+        if (entry != null)
+        {
+            return entry;
+        }
+
+        if (zipArchive.Entries[0].IsDirectory)
+        {
+            var path = zipArchive.Entries[0].FullName + name;
+            return zipArchive.FindEntry(path);
+        }
+
+        return null;
     }
 }

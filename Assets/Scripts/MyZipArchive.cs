@@ -7,6 +7,18 @@ public sealed class MyZipArchiveEntry
 {
     public string FullName;
     public byte[] Bytes;
+    public int ExternalAttributes;
+
+    public bool IsDirectory
+    {
+        get
+        {
+            // https://stackoverflow.com/questions/40223451/how-to-tell-if-a-ziparchiveentry-is-directory
+            var lowerByte = (byte)(ExternalAttributes & 0x00FF);
+            var attributes = (FileAttributes)lowerByte;
+            return attributes.HasFlag(FileAttributes.Directory);
+        }
+    }
 
     public override string ToString()
     {
@@ -22,6 +34,8 @@ public sealed class MyZipArchiveEntry
 public sealed class MyZipArchive
 {
     private List<MyZipArchiveEntry> _entries;
+
+    public List<MyZipArchiveEntry> Entries => _entries;
 
     public static MyZipArchive FromBytes(byte[] bytes)
     {
@@ -41,6 +55,7 @@ public sealed class MyZipArchive
                         {
                             FullName = entry.FullName,
                             Bytes = ReadEntryBytes(entry),
+                            ExternalAttributes = entry.ExternalAttributes
                         }
                     );
                 }
