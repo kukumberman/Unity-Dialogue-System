@@ -89,8 +89,10 @@
     border-bottom-left-radius: var(--choice-button-border-radius);
     border-top-right-radius: var(--choice-button-border-radius);
     border-bottom-right-radius: var(--choice-button-border-radius);
+    transition: 0.2s linear;
 }
 
 .choice-button:hover {
-    font-size: var(--choice-button-font-size-hover);
+    background-color: var(--choice-button-color);
+    color: white;
 }
