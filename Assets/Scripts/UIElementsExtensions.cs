@@ -1,4 +1,5 @@
-﻿using UnityEngine.UIElements;
+﻿using System;
+using UnityEngine.UIElements;
 
 public static class UIElementsExtensions
 {
@@ -16,5 +17,15 @@ public static class UIElementsExtensions
             element.UnregisterCallback(callbackWrapper);
         };
         element.RegisterCallback(callbackWrapper);
+    }
+
+    public static VisualElement NotNull(this VisualElement element)
+    {
+        if (element == null)
+        {
+            throw new NullReferenceException();
+        }
+
+        return element;
     }
 }
