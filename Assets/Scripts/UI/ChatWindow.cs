@@ -28,11 +28,17 @@ public sealed class ChatWindow : BaseWindow
         _delay = delay;
         _dialogue = dialogue;
 
-        _card = _root.Q<VisualElement>("card").NotNull();
-        _profileImage = _root.Q<VisualElement>("profile-image").NotNull();
-        _txtProfileName = _root.Q<Label>("profile-name").NotNull() as Label;
-        _bodyEntriesContainer = _root.Q<VisualElement>("text-container").NotNull();
-        _choiceEntriesContainer = _root.Q<VisualElement>("choices-container").NotNull();
+        _card = _root.Q<VisualElement>("card");
+        _profileImage = _root.Q<VisualElement>("profile-image");
+        _txtProfileName = _root.Q<Label>("profile-name");
+        _bodyEntriesContainer = _root.Q<VisualElement>("text-container");
+        _choiceEntriesContainer = _root.Q<VisualElement>("choices-container");
+
+        Debug.Assert(_card != null);
+        Debug.Assert(_profileImage != null);
+        Debug.Assert(_txtProfileName != null);
+        Debug.Assert(_bodyEntriesContainer != null);
+        Debug.Assert(_choiceEntriesContainer != null);
     }
 
     public override void RegisterCallback() { }

@@ -18,14 +18,4 @@ public static class UIElementsExtensions
         };
         element.RegisterCallback(callbackWrapper);
     }
-
-    public static VisualElement NotNull(this VisualElement element)
-    {
-        if (element == null)
-        {
-            throw new NullReferenceException();
-        }
-
-        return element;
-    }
 }

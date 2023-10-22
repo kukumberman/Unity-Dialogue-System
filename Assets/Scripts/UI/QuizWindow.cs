@@ -29,11 +29,17 @@ public sealed class QuizWindow : BaseWindow
         _delay = delay;
         _displayCorrectOption = displayCorrectOption;
 
-        _quizImage = _root.Q<VisualElement>("image").NotNull();
-        _voteButtonsContainer = _root.Q<VisualElement>("vote-button-container").NotNull();
-        _btnYes = _voteButtonsContainer.Q<Button>("button-yes").NotNull() as Button;
-        _btnNo = _voteButtonsContainer.Q<Button>("button-no").NotNull() as Button;
-        _labelQueueCount = _root.Q<Label>("label-queue-count").NotNull() as Label;
+        _quizImage = _root.Q<VisualElement>("image");
+        _voteButtonsContainer = _root.Q<VisualElement>("vote-button-container");
+        _btnYes = _voteButtonsContainer.Q<Button>("button-yes");
+        _btnNo = _voteButtonsContainer.Q<Button>("button-no");
+        _labelQueueCount = _root.Q<Label>("label-queue-count");
+
+        Debug.Assert(_quizImage != null);
+        Debug.Assert(_voteButtonsContainer != null);
+        Debug.Assert(_btnYes != null);
+        Debug.Assert(_btnNo != null);
+        Debug.Assert(_labelQueueCount != null);
     }
 
     public override void RegisterCallback()
