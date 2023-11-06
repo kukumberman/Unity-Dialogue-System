@@ -3,9 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Cysharp.Threading.Tasks;
+#if UNITY_WEBGL
+using System.Runtime.InteropServices;
+#endif
 
 public sealed class ManifestManager
 {
+#if UNITY_WEBGL
+    [DllImport("__Internal")]
+    private extern static string WEBGL_getQueryParam(string name);
+#endif
+
     private MyZipArchive _zipArchive;
     private Manifest _manifest;
 
@@ -52,6 +60,18 @@ public sealed class ManifestManager
 
     public async UniTask<Dialogue> LoadStory(string storyName)
     {
+        // Dima:
+        // if app is running in webgl and url contains query parameter "zipUrl",
+        // then ignore "storyName" and download from given parameter
+
+#if UNITY_WEBGL
+        var debugZipUrl = "";
+        var zipUrl = Application.isEditor ? debugZipUrl : WEBGL_getQueryParam("zipUrl");
+        if (zipUrl != "")
+        {
+            return await LoadStoryFromHttpUrlAsZip(zipUrl);
+        }
+#endif
         if (storyName.EndsWith(".zip"))
         {
             return await LoadStoryFromZip(storyName);
@@ -68,34 +88,7 @@ public sealed class ManifestManager
         );
         await _loader.DownloadBytesAsync(pathToZip);
 
-        // todo: crash on android
-        _zipArchive = MyZipArchive.FromBytes(_loader.Data);
-        _manifest = new Manifest("not_used");
-
-        var manifestEntry = FindZipEntry(_zipArchive, "manifest.json");
-        if (manifestEntry == null)
-        {
-            // todo: custom error
-            throw new Exception($"Failed to load manifest from zip");
-        }
-
-        _manifest.LoadFromJson(manifestEntry.GetText());
-
-        // todo: read more at "ResolveImageFullPath"
-        if (_manifest.Data.PathToDialogue.StartsWith("./"))
-        {
-            _manifest.Data.PathToDialogue = _manifest.Data.PathToDialogue[2..];
-        }
-
-        var dialogueEntry = FindZipEntry(_zipArchive, _manifest.Data.PathToDialogue);
-        if (dialogueEntry == null)
-        {
-            // todo: custom error
-            throw new Exception($"Failed to load dialogue from zip");
-        }
-
-        var dialogueText = dialogueEntry.GetText();
-        return CreateDialogueFromText(dialogueText, _manifest.Data.PathToDialogue);
+        return CreateDialogueFromZipBytes(_loader.Data);
     }
 
     private async UniTask<Dialogue> LoadStoryFromFile(string storyName)
@@ -128,6 +121,46 @@ public sealed class ManifestManager
         var dialogueText = _loader.Text();
 
         return CreateDialogueFromText(dialogueText, pathToDialogueTextAsset);
+    }
+
+    private async UniTask<Dialogue> LoadStoryFromHttpUrlAsZip(string url)
+    {
+        var httpClient = new WebResourceLoader();
+        await httpClient.DownloadBytesAsync(url);
+
+        return CreateDialogueFromZipBytes(httpClient.Data);
+    }
+
+    private Dialogue CreateDialogueFromZipBytes(byte[] bytes)
+    {
+        // todo: crash on android
+        _zipArchive = MyZipArchive.FromBytes(bytes);
+        _manifest = new Manifest("not_used");
+
+        var manifestEntry = FindZipEntry(_zipArchive, "manifest.json");
+        if (manifestEntry == null)
+        {
+            // todo: custom error
+            throw new Exception($"Failed to load manifest from zip");
+        }
+
+        _manifest.LoadFromJson(manifestEntry.GetText());
+
+        // todo: read more at "ResolveImageFullPath"
+        if (_manifest.Data.PathToDialogue.StartsWith("./"))
+        {
+            _manifest.Data.PathToDialogue = _manifest.Data.PathToDialogue[2..];
+        }
+
+        var dialogueEntry = FindZipEntry(_zipArchive, _manifest.Data.PathToDialogue);
+        if (dialogueEntry == null)
+        {
+            // todo: custom error
+            throw new Exception($"Failed to load dialogue from zip");
+        }
+
+        var dialogueText = dialogueEntry.GetText();
+        return CreateDialogueFromText(dialogueText, _manifest.Data.PathToDialogue);
     }
 
     private Dialogue CreateDialogueFromText(string dialogueText, string pathToDialogueTextAsset)
