@@ -1,5 +1,5 @@
 {
     "Name": "Tech-Demo",
-    "PathToDialogue": "./dialogue.json",
+    "PathToDialogue": "./dialogue.yarn",
     "PathToImages": "./"
 }

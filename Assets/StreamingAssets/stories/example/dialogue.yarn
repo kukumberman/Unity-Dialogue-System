@@ -1,0 +1,122 @@
+title: Start_screen
+position: 0, 0
+color: green
+group: start
+tags: #chat:welcome
+---
+<b>Greetings!</b>
+This game showcases interactive story with multiple choices.
+    -> Continue
+        <<jump Demo_message>>
+===
+
+title: CustomData
+position: 0,-200
+color: red
+---
+ewogICJjaGFyYWN0ZXJzIjogWwogICAgewogICAgICAiaWQiOiAid2VsY29tZSIsCiAgICAgICJ0aXRsZSI6ICJIZWxsbywgV29ybGQhIiwKICAgICAgImF2YXRhciI6ICJpbWFnZXMvdmlkZW8tZ2FtZV8xZjNhZS5wbmciCiAgICB9LAogICAgewogICAgICAiaWQiOiAiZGV2ZWxvcGVyIiwKICAgICAgInRpdGxlIjogIkZyb206IERldmVsb3BlciIsCiAgICAgICJhdmF0YXIiOiAiaW1hZ2VzL25lcmQtZmFjZV8xZjkxMy5wbmciCiAgICB9LAogICAgewogICAgICAiaWQiOiAibmFycmF0b3IiLAogICAgICAidGl0bGUiOiAiRnJvbTogTmFycmF0b3IiLAogICAgICAiYXZhdGFyIjogImltYWdlcy9kaXNndWlzZWQtZmFjZV8xZjk3OC5wbmciCiAgICB9CiAgXSwKICAicXVpenplcyI6IFsKICAgIHsKICAgICAgImlkIjogInF1aXpfMCIsCiAgICAgICJyYW5kb21pemUiOiB0cnVlLAogICAgICAiZW50cmllcyI6IFsKICAgICAgICB7ICJpbWFnZVNvdXJjZSI6ICJpbWFnZXMvcXVpei9yZWQtYXBwbGUucG5nIiwgInN0YXR1cyI6IHRydWUgfSwKICAgICAgICB7ICJpbWFnZVNvdXJjZSI6ICJpbWFnZXMvcXVpei9oYW1idXJnZXIucG5nIiwgInN0YXR1cyI6IGZhbHNlIH0KICAgICAgXQogICAgfQogIF0KfQ==
+===
+
+title: Demo_message
+position: 0,200
+color: purple
+tags: #chat:developer
+---
+I hope you will enjoy this <b>tech demo</b>!
+    -> Play game
+        <<jump Start_new_game>>
+===
+
+title: Start_new_game
+position: 0,400
+color: yellow
+tags: #chat:narrator
+---
+Hello!
+You can select one of the choices to continue with different story.
+    -> Take apple
+        <<jump Option_apple>>
+    -> Take hamburger
+        <<jump Option_hamburger>>
+    -> Take a quiz
+        <<jump Quiz_info>>
+===
+
+title: Option_apple
+position: -250,600
+color: yellow
+tags: #chat:narrator
+---
+Thats a great choice!
+<x-img src="images/red-apple_1f34e.png"></x-img>
+Apples are an incredibly nutritious fruit that offers multiple health benefits.
+Apples may also promote weight loss and improve gut and brain health.
+    -> End
+        <<jump End>>
+===
+
+title: Option_hamburger
+position: 0,600
+color: yellow
+tags: #chat:narrator
+---
+Not a good option..
+<x-img src="images/hamburger_1f354.png"></x-img>
+Science says that junk foods are full of calories, fat and excess sodium and having it even once can be bad for your health.
+    -> End
+        <<jump End>>
+===
+
+title: Quiz_info
+position: 250,600
+color: yellow
+tags: #chat:narrator
+---
+Lets take a quiz!
+Your task is to press <color="green">Yes</color> button if you see healthy food.
+Otherwise press <color="red">No</color>.
+    -> Okay
+        <<jump quiz_0>>
+===
+
+title: quiz_0
+position: 250,800
+color: blue
+tags: #quiz
+---
+quiz_0_success
+quiz_0_failed
+===
+
+title: quiz_0_success
+position: 250,1000
+color: yellow
+tags: #chat:narrator
+---
+Quiz success
+    -> End
+        <<jump End>>
+===
+
+title: quiz_0_failed
+position: 500,1000
+color: yellow
+tags: #chat:narrator
+---
+Quiz failed
+    -> Read rules
+        <<jump Quiz_info>>
+    -> Try again
+        <<jump quiz_0>>
+===
+
+title: End
+position: -250,1200
+color: purple
+tags: #chat:developer
+---
+<b>You completed the game!</b>
+Feel free to suggest any ideas.
+    -> Restart
+        <<jump Start_screen>>
+===

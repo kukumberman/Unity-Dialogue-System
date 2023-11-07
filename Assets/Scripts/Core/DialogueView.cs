@@ -122,11 +122,19 @@ public sealed class DialogueView : MonoBehaviour
         {
             var correct = _overrideQuizResult ? _overridenQuizResult : CompareQuizAnswers();
             var status = correct ? QUIZ_STATUS_SUCCESS : QUIZ_STATUS_FAILED;
-            if (_dialogueManager.NavigateToNode($"{_quiz.Id} {status}"))
+
+            string[] formats = new string[] { "{0} {1}", "{0}_{1}", };
+            for (int i = 0; i < formats.Length; i++)
             {
-                return;
+                var nextNodeId = string.Format(formats[i], _quiz.Id, status);
+                if (_dialogueManager.ActiveDialogue.TryGetNode(nextNodeId, out var _))
+                {
+                    _dialogueManager.NavigateToNode(nextNodeId);
+                    return;
+                }
             }
 
+            // yarn raw node is mostly empty except id field
             var currentRawNode = _dialogueManager.ActiveDialogue.RawNodes.Find(
                 node => node.Id == _dialogueManager.ActiveDialogue.CurrentNodeId
             );

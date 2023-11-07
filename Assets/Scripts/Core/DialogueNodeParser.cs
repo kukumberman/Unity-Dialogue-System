@@ -84,7 +84,7 @@ public sealed class DialogueNodeParser
         return choices;
     }
 
-    private bool ParseHtmlBodyElement(string htmlLine, out XmlBodyElement element)
+    public bool ParseHtmlBodyElement(string htmlLine, out XmlBodyElement element)
     {
         element = null;
 

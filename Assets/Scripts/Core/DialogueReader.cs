@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 public sealed class DialogueReader
 {
     private const string kTweeCustomDataPassageId = "*";
+    private const string kYarnCustomDataNodeId = "CustomData";
 
     private readonly DialogueNodeParser _parser;
 
@@ -63,6 +64,40 @@ public sealed class DialogueReader
                     Text = passage.Text,
                 }
             );
+        }
+
+        return dialogue;
+    }
+
+    public Dialogue FromYarn(string text)
+    {
+        var yarnParser = new YarnParser(text);
+        yarnParser.Compile();
+        var nodes = yarnParser.GetNodes();
+
+        var dialogue = new Dialogue();
+        dialogue.StartNodeId = nodes[0].Name;
+        dialogue.CustomData = null;
+
+        var indexOfNodeWithCustomData = nodes.FindIndex(node => node.Name == kYarnCustomDataNodeId);
+
+        if (indexOfNodeWithCustomData != -1)
+        {
+            var nodeWithCustomData = nodes[indexOfNodeWithCustomData];
+            nodes.RemoveAt(indexOfNodeWithCustomData);
+
+            dialogue.CustomData = yarnParser.GetCustomData(nodeWithCustomData);
+        }
+
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            var yarnNode = nodes[i];
+            var runtimeNode = yarnParser.ParseYarnNode(yarnNode);
+
+            yarnParser.ParseNodePlainText(runtimeNode, _parser);
+
+            dialogue.Nodes.Add(runtimeNode);
+            dialogue.RawNodes.Add(new SerializedNode() { Id = yarnNode.Name });
         }
 
         return dialogue;

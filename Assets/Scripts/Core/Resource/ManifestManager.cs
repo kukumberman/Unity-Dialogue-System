@@ -184,6 +184,11 @@ public sealed class ManifestManager
             return reader.FromTwee(dialogueText);
         }
 
+        if (fileExtension == ".yarn")
+        {
+            return reader.FromYarn(dialogueText);
+        }
+
         throw new Exception($"Unsupported story file format with extension {fileExtension}");
     }
 
