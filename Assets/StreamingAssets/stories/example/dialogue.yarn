@@ -53,6 +53,8 @@ Apples are an incredibly nutritious fruit that offers multiple health benefits.
 Apples may also promote weight loss and improve gut and brain health.
     -> End
         <<jump End>>
+    -> Go back
+        <<jump Start_new_game>>
 ===
 
 title: Option_hamburger
@@ -65,6 +67,8 @@ Not a good option..
 Science says that junk foods are full of calories, fat and excess sodium and having it even once can be bad for your health.
     -> End
         <<jump End>>
+    -> Go back
+        <<jump Start_new_game>>
 ===
 
 title: Quiz_info
