@@ -19,7 +19,7 @@ public sealed class DialogueNodeParser
         _factoryMap[xtag] = func;
     }
 
-    public RuntimeNode ParseNode(string id, string text)
+    public RuntimeNode ParseNode(string id, string text, bool parseXml = true)
     {
         var node = new RuntimeNode();
         node.Id = id;
@@ -32,7 +32,7 @@ public sealed class DialogueNodeParser
         {
             var line = lines[i].Trim();
 
-            if (line.StartsWith("<") && line.EndsWith(">"))
+            if (line.StartsWith("<") && line.EndsWith(">") && parseXml)
             {
                 if (ParseHtmlBodyElement(line, out var element))
                 {
