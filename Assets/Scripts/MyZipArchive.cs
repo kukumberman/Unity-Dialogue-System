@@ -76,6 +76,7 @@ public sealed class MyZipArchive
         {
             using (var stream = entry.Open())
             {
+                // Dima: causes crash on android, no exception thrown (DeflateStream)
                 stream.CopyTo(memoryStream);
                 return memoryStream.ToArray();
             }
