@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.IO;
-using System.IO.Compression;
 using System.Text;
 
 public sealed class MyZipArchiveEntry
@@ -37,32 +36,14 @@ public sealed class MyZipArchive
 
     public List<MyZipArchiveEntry> Entries => _entries;
 
+    public MyZipArchive()
+    {
+        _entries = new List<MyZipArchiveEntry>();
+    }
+
     public static MyZipArchive FromBytes(byte[] bytes)
     {
-        var instance = new MyZipArchive();
-
-        using (var memoryStream = new MemoryStream())
-        {
-            memoryStream.Write(bytes);
-
-            using (var zipArchive = new ZipArchive(memoryStream, ZipArchiveMode.Read, false))
-            {
-                instance._entries = new();
-                foreach (var entry in zipArchive.Entries)
-                {
-                    instance._entries.Add(
-                        new MyZipArchiveEntry
-                        {
-                            FullName = entry.FullName,
-                            Bytes = ReadEntryBytes(entry),
-                            ExternalAttributes = entry.ExternalAttributes
-                        }
-                    );
-                }
-            }
-        }
-
-        return instance;
+        return new ZipFactorySharpZipLib().CreateFromBytes(bytes);
     }
 
     public MyZipArchiveEntry FindEntry(string entryName)
@@ -70,16 +51,12 @@ public sealed class MyZipArchive
         return _entries.Find(entry => entry.FullName == entryName);
     }
 
-    private static byte[] ReadEntryBytes(ZipArchiveEntry entry)
+    public static byte[] ReadBytesFromStream(Stream stream)
     {
         using (var memoryStream = new MemoryStream())
         {
-            using (var stream = entry.Open())
-            {
-                // Dima: causes crash on android, no exception thrown (DeflateStream)
-                stream.CopyTo(memoryStream);
-                return memoryStream.ToArray();
-            }
+            stream.CopyTo(memoryStream);
+            return memoryStream.ToArray();
         }
     }
 }
