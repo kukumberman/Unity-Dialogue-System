@@ -140,6 +140,7 @@ public sealed class DialogueView : MonoBehaviour
             );
             var ids = currentRawNode.Text.Split('\n');
             var nodeId = ids[correct ? 0 : 1];
+            nodeId = nodeId.Trim();
             _dialogueManager.NavigateToNode(nodeId);
         }
     }
@@ -194,6 +195,11 @@ public sealed class DialogueView : MonoBehaviour
 
     private bool CompareQuizAnswers()
     {
+        if (_quizAnswers.Count < _quizEntries.Count)
+        {
+            return false;
+        }
+
         var correct = true;
 
         for (int i = 0; i < _quizEntries.Count; i++)

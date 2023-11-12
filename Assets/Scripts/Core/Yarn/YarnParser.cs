@@ -126,6 +126,24 @@ public sealed class YarnParser
         }
     }
 
+    public string GetNodeRawText(RuntimeNode runtimeNode)
+    {
+        var sb = new StringBuilder();
+
+        for (int i = 0; i < runtimeNode.BodyElements.Count; i++)
+        {
+            if (runtimeNode.BodyElements[i] is not TextElement textElement)
+            {
+                continue;
+            }
+
+            var textValue = textElement.Value;
+            sb.AppendLine(textValue);
+        }
+
+        return sb.ToString();
+    }
+
     private static void AssertVerifyInstruction(Instruction instruction)
     {
         Debug.Assert(instruction.Operands[0].ValueCase == Operand.ValueOneofCase.StringValue);

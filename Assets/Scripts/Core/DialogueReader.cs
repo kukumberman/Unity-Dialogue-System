@@ -94,10 +94,11 @@ public sealed class DialogueReader
             var yarnNode = nodes[i];
             var runtimeNode = yarnParser.ParseYarnNode(yarnNode);
 
+            string rawText = yarnParser.GetNodeRawText(runtimeNode);
             yarnParser.ParseNodePlainText(runtimeNode, _parser);
 
             dialogue.Nodes.Add(runtimeNode);
-            dialogue.RawNodes.Add(new SerializedNode() { Id = yarnNode.Name });
+            dialogue.RawNodes.Add(new SerializedNode() { Id = yarnNode.Name, Text = rawText });
         }
 
         return dialogue;
