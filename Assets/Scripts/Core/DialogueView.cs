@@ -23,9 +23,6 @@ public sealed class DialogueView : MonoBehaviour
     private bool _overridenQuizResult;
 
     [SerializeField]
-    private bool _displayCorrectOption;
-
-    [SerializeField]
     private DialogueLoader _dialogueManager;
 
     [SerializeField]
@@ -67,7 +64,7 @@ public sealed class DialogueView : MonoBehaviour
         _chatWindow.OnChoiceButtonClicked += ChatWindow_OnChoiceButtonClicked;
 
         _quizWindow.Create(_root);
-        _quizWindow.Initialize(_delay, _displayCorrectOption);
+        _quizWindow.Initialize(_delay);
         _quizWindow.RegisterCallback();
         _quizWindow.OnYesButtonClicked += QuizWindow_OnYesButtonClicked;
         _quizWindow.OnNoButtonClicked += QuizWindow_OnNoButtonClicked;

@@ -13,8 +13,10 @@ public sealed class QuizWindow : BaseWindow
     public event Action OnYesButtonClicked;
     public event Action OnNoButtonClicked;
 
-    private float _delay;
+    [SerializeField]
     private bool _displayCorrectOption;
+
+    private float _delay;
 
     private VisualElement _quizImage;
     private VisualElement _voteButtonsContainer;
@@ -24,10 +26,9 @@ public sealed class QuizWindow : BaseWindow
 
     private bool _clickAllowed = true;
 
-    public void Initialize(float delay, bool displayCorrectOption)
+    public void Initialize(float delay)
     {
         _delay = delay;
-        _displayCorrectOption = displayCorrectOption;
 
         _quizImage = _root.Q<VisualElement>("image");
         _voteButtonsContainer = _root.Q<VisualElement>("vote-button-container");
