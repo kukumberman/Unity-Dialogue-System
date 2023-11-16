@@ -40,14 +40,6 @@ public sealed class DialogueView : MonoBehaviour
 
     private void Awake()
     {
-        if (!Application.isEditor)
-        {
-            _document.panelSettings.referenceResolution = new Vector2Int(
-                Screen.width,
-                Screen.height
-            );
-        }
-
         _root = _document.rootVisualElement;
         _root.Clear();
 
