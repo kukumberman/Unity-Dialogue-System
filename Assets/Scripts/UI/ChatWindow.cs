@@ -75,7 +75,8 @@ public sealed class ChatWindow : BaseWindow
             {
                 evt.StopPropagation();
                 _clickAllowed = true;
-            }
+            },
+            TrickleDown.TrickleDown
         );
 
         foreach (var element in elements)
@@ -89,7 +90,8 @@ public sealed class ChatWindow : BaseWindow
                     evt.StopPropagation();
                     var element = evt.target as VisualElement;
                     WindowBehaviour.RemoveAnimatedClass(element);
-                }
+                },
+                TrickleDown.TrickleDown
             );
         }
     }

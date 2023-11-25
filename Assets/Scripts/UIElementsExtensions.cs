@@ -5,7 +5,8 @@ public static class UIElementsExtensions
 {
     public static void RegisterCallbackOnce<TEventType>(
         this VisualElement element,
-        EventCallback<TEventType> callback
+        EventCallback<TEventType> callback,
+        TrickleDown useTrickleDown = TrickleDown.NoTrickleDown
     )
         where TEventType : EventBase<TEventType>, new()
     {
@@ -16,6 +17,6 @@ public static class UIElementsExtensions
             var element = evt.target as VisualElement;
             element.UnregisterCallback(callbackWrapper);
         };
-        element.RegisterCallback(callbackWrapper);
+        element.RegisterCallback(callbackWrapper, useTrickleDown);
     }
 }
