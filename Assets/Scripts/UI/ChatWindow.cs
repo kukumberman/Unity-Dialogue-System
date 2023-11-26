@@ -94,6 +94,10 @@ public sealed class ChatWindow : BaseWindow
                 TrickleDown.TrickleDown
             );
         }
+
+        yield return null;
+
+        _choiceEntriesContainer[0].Focus();
     }
 
     public void DisplayNode(RuntimeNode node)

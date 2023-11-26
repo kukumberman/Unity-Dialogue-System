@@ -45,14 +45,14 @@ public sealed class QuizWindow : BaseWindow
 
     public override void RegisterCallback()
     {
-        _btnYes.RegisterCallback<ClickEvent>(YesButtonClickHandler);
-        _btnNo.RegisterCallback<ClickEvent>(NoButtonClickHandler);
+        _btnYes.clicked += BtnYes_clicked;
+        _btnNo.clicked += BtnNo_clicked;
     }
 
     public override void UnregisterCallback()
     {
-        _btnYes.UnregisterCallback<ClickEvent>(YesButtonClickHandler);
-        _btnNo.UnregisterCallback<ClickEvent>(NoButtonClickHandler);
+        _btnYes.clicked -= BtnYes_clicked;
+        _btnNo.clicked -= BtnNo_clicked;
     }
 
     public void Display(Sprite sprite, string bottomText, bool status)
@@ -108,9 +108,13 @@ public sealed class QuizWindow : BaseWindow
                 }
             );
         }
+
+        yield return null;
+
+        _btnNo.Focus();
     }
 
-    private void NoButtonClickHandler(ClickEvent evt)
+    private void BtnNo_clicked()
     {
         if (_clickAllowed)
         {
@@ -118,7 +122,7 @@ public sealed class QuizWindow : BaseWindow
         }
     }
 
-    private void YesButtonClickHandler(ClickEvent evt)
+    private void BtnYes_clicked()
     {
         if (_clickAllowed)
         {

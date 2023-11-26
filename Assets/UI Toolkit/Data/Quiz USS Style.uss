@@ -72,3 +72,15 @@
     border-top-color: var(--color-red);
     border-bottom-color: var(--color-red);
 }
+
+.vote-button-outline-yes:hover,
+.vote-button-outline-yes:focus {
+    color: white;
+    background-color: var(--color-green);
+}
+
+.vote-button-outline-no:hover,
+.vote-button-outline-no:focus {
+    color: white;
+    background-color: var(--color-red);
+}

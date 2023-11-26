@@ -92,7 +92,8 @@
     transition: 0.2s linear;
 }
 
-.choice-button:hover {
+.choice-button:hover,
+.choice-button:focus {
     background-color: var(--choice-button-color);
     color: white;
 }
