@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Newtonsoft.Json;
 
-public sealed class DialogueConverterYarnToJson
+public sealed class DialogueConverterJsonToYarn
 {
     private const string kYarnCustomDataNodeId = "CustomData";
     private const int kVerticalSpacing = 200;

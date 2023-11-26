@@ -7,7 +7,7 @@ public class DialogueConverterBehaviour : MonoBehaviour
     // https://odininspector.com/attributes/folder-path-attribute
 
     [SerializeField]
-    private string _pathToJsonDialogue;
+    private string _pathToRawText;
 
     [SerializeField]
     private string _pathToOutput;
@@ -16,11 +16,7 @@ public class DialogueConverterBehaviour : MonoBehaviour
     private void FillPathInput()
     {
 #if UNITY_EDITOR
-        _pathToJsonDialogue = UnityEditor.EditorUtility.OpenFilePanel(
-            "Open",
-            Application.dataPath,
-            "json"
-        );
+        _pathToRawText = UnityEditor.EditorUtility.OpenFilePanel("Open", Application.dataPath, "*");
 #endif
     }
 
@@ -37,12 +33,12 @@ public class DialogueConverterBehaviour : MonoBehaviour
 #endif
     }
 
-    [ContextMenu(nameof(ConvertToYarn))]
-    private void ConvertToYarn()
+    [ContextMenu(nameof(ConvertJsonToYarn))]
+    private void ConvertJsonToYarn()
     {
-        var json = File.ReadAllText(_pathToJsonDialogue);
+        var json = File.ReadAllText(_pathToRawText);
 
-        var converter = new DialogueConverterYarnToJson();
+        var converter = new DialogueConverterJsonToYarn();
         var result = converter.ConvertRawText(json);
 
         if (!string.IsNullOrEmpty(_pathToOutput))
