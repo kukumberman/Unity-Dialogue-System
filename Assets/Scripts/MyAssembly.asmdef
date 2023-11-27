@@ -3,7 +3,8 @@
     "rootNamespace": "",
     "references": [
         "UniTask",
-        "Unity.VectorGraphics"
+        "Unity.VectorGraphics",
+        "YarnSpinner.Unity"
     ],
     "includePlatforms": [
         "Android",
