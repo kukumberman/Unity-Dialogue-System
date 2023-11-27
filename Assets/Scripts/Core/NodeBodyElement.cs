@@ -30,12 +30,23 @@ public class XmlBodyElement : NodeBodyElement
 
     public bool HasAttribute(string name)
     {
+        if (_xmlElement == null)
+        {
+            return false;
+        }
+
         return _xmlElement.Attribute(name) != null;
     }
 
     public bool TryGetAttribute(string name, out string value)
     {
         value = null;
+
+        if (_xmlElement == null)
+        {
+            return false;
+        }
+
         var attribute = _xmlElement.Attribute(name);
 
         if (attribute != null)

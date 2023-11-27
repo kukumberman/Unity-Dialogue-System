@@ -25,6 +25,22 @@ tags: #chat:developer
 I hope you will enjoy this <b>tech demo</b>!
     -> Play game
         <<jump Start_new_game>>
+    -> Update notes
+        <<jump Update_notes>>
+===
+
+title: Update_notes
+position: 250,200
+color: purple
+tags: #chat:developer
+---
+Added support for embedding ".svg" images!
+Use <x-img src="..."></x-img>
+<x-img src="images/emoji_u1f3b8.svg"></x-img>
+or <img src="...">
+<img src="images/emoji_u1f3b7.svg">
+    -> Go back
+        <<jump Demo_message>>
 ===
 
 title: Start_new_game

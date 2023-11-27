@@ -20,8 +20,12 @@ public sealed class ManifestManager
     private IPathResolver _pathResolver = null;
     private IResourceLoader _loader = null;
 
+    private SvgRuntimeFactoryBehaviour _svg;
+
     public ManifestManager()
     {
+        _svg = UnityEngine.Object.FindObjectOfType<SvgRuntimeFactoryBehaviour>();
+
         Setup();
     }
 
@@ -281,8 +285,8 @@ public sealed class ManifestManager
             return asset;
         }
 
-        var texture = new Texture2D(1, 1);
-        if (!texture.LoadImage(bytes, true))
+        var texture = CreateTexture(asset.FullPath, bytes);
+        if (texture == null)
         {
             Debug.LogWarning($"Failed to create texture from {asset.FullPath}");
             return asset;
@@ -295,6 +299,23 @@ public sealed class ManifestManager
         );
         asset.Value = sprite;
         return asset;
+    }
+
+    private Texture2D CreateTexture(string fullPath, byte[] bytes)
+    {
+        if (fullPath.EndsWith(".svg") && _svg != null)
+        {
+            var name = System.IO.Path.GetFileNameWithoutExtension(fullPath);
+            return _svg.CreateFromBytes(bytes, name);
+        }
+
+        var texture = new Texture2D(1, 1);
+        if (texture.LoadImage(bytes, true))
+        {
+            return texture;
+        }
+
+        return null;
     }
 
     private static MyZipArchiveEntry FindZipEntry(MyZipArchive zipArchive, string name)

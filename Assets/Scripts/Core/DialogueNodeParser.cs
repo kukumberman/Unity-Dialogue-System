@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -95,6 +96,13 @@ public sealed class DialogueNodeParser
         }
         catch (XmlException e)
         {
+            var imageElement = HtmlImgFallback(htmlLine);
+            if (imageElement != null)
+            {
+                element = imageElement;
+                return true;
+            }
+
             // todo: custom error
             UnityEngine.Debug.Log(htmlLine);
             throw e;
@@ -117,5 +125,36 @@ public sealed class DialogueNodeParser
         element.FromElement(rootElement);
 
         return true;
+    }
+
+    private static ImageElement HtmlImgFallback(string htmlLine)
+    {
+        var srcNullableString = ExtractSrcFromImgTag(htmlLine);
+
+        if (srcNullableString != null)
+        {
+            var element = new ImageElement();
+            element.Source = srcNullableString;
+            element.Class = null;
+            return element;
+        }
+
+        return null;
+
+        static string ExtractSrcFromImgTag(string htmlString)
+        {
+            string pattern = @"<img[^>]+src=[""']([^""']+)[""'][^>]*>";
+            Regex regex = new Regex(pattern);
+            Match match = regex.Match(htmlString);
+
+            if (match.Success && match.Groups.Count > 1)
+            {
+                return match.Groups[1].Value;
+            }
+            else
+            {
+                return null;
+            }
+        }
     }
 }
