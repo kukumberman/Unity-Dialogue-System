@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 public sealed class ChatWindow : BaseWindow
 {
-    public event Action<string> OnChoiceButtonClicked;
+    public event Action<int> OnChoiceButtonClicked;
 
     // todo: remove it from here
     public static Func<string, Sprite> LoadSprite;
@@ -153,7 +153,7 @@ public sealed class ChatWindow : BaseWindow
         for (int i = 0; i < node.Choices.Count; i++)
         {
             var choice = node.Choices[i];
-            var button = CreateChoiceButton(choice);
+            var button = CreateChoiceButton(choice.Text, i);
             _choiceEntriesContainer.Add(button);
         }
     }
@@ -226,17 +226,17 @@ public sealed class ChatWindow : BaseWindow
         return element;
     }
 
-    private Button CreateChoiceButton(RuntimeChoice choice)
+    private Button CreateChoiceButton(string text, int index)
     {
         var button = new Button(() =>
         {
             if (_clickAllowed)
             {
-                OnChoiceButtonClicked?.Invoke(choice.Next);
+                OnChoiceButtonClicked?.Invoke(index);
             }
         });
 
-        button.text = choice.Text;
+        button.text = text;
         button.AddToClassList("choice-button");
 
         return button;

@@ -142,9 +142,14 @@ public sealed class DialogueView : MonoBehaviour
         }
     }
 
-    private void ChatWindow_OnChoiceButtonClicked(string id)
+    private void ChatWindow_OnChoiceButtonClicked(int index)
     {
-        _dialogueManager.NavigateToNode(id);
+        _dialogueManager.ActiveDialogue.TryGetNode(
+            _dialogueManager.ActiveDialogue.CurrentNodeId,
+            out var currentNode
+        );
+        var option = currentNode.Choices[index];
+        _dialogueManager.NavigateToNode(option.Next);
     }
 
     private void QuizWindow_OnYesButtonClicked()
