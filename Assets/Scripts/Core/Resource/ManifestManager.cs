@@ -254,7 +254,7 @@ public sealed class ManifestManager
         return cache;
     }
 
-    private async UniTask<LoadedAsset<Sprite>> LoadSpriteAsync(string source)
+    public async UniTask<LoadedAsset<Sprite>> LoadSpriteAsync(string source)
     {
         var asset = new LoadedAsset<Sprite>
         {

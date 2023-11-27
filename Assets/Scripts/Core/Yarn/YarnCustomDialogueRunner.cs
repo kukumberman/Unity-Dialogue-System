@@ -17,6 +17,12 @@ public sealed class YarnCustomDialogueRunner : MonoBehaviour
     [SerializeField]
     private string _startNode;
 
+    [SerializeField]
+    private bool _verboseLogging;
+
+    [SerializeField]
+    private YarnCustomDialogueView _dialogueView;
+
     private Yarn.Dialogue _dialogue;
 
     private LineProviderBehaviour _lineProvider;
@@ -29,12 +35,26 @@ public sealed class YarnCustomDialogueRunner : MonoBehaviour
 
     private DialogueStorage _storageWithCustomData;
 
-    private void Start()
+    private ManifestManager _manifestManager;
+
+    private async void Start()
     {
         _lineProvider = gameObject.AddComponent<TextLineProvider>();
         _variableStorage = gameObject.AddComponent<InMemoryVariableStorage>();
 
         _lineProvider.YarnProject = _project;
+
+        _manifestManager = new ManifestManager();
+        _dialogueView.Setup(_manifestManager);
+
+        try
+        {
+            // Dima:
+            // this is used to load images in the future
+            // path to images are stored in "manifest.json"
+            var unusedNull = await _manifestManager.LoadStory(_project.name);
+        }
+        catch { }
 
         _dialogue = new Yarn.Dialogue(_variableStorage);
         _dialogue.LineHandler = LineHandler;
@@ -88,27 +108,23 @@ public sealed class YarnCustomDialogueRunner : MonoBehaviour
 
     private void NodeStartHandler(string startedNodeName)
     {
-        Debug.Log("Start:" + startedNodeName);
+        if (_verboseLogging)
+        {
+            Debug.Log("Start:" + startedNodeName);
+        }
 
         _messages.Clear();
         _options = null;
-
-        var tags = _dialogue.GetTagsForNode(startedNodeName).ToList();
-
-        if (tags.Count > 0)
-        {
-            if (tags[0].StartsWith("chat:"))
-            {
-                //
-            }
-        }
 
         _dialogue.Continue();
     }
 
     private void NodeCompleteHandler(string completedNodeName)
     {
-        Debug.Log("Complete:" + completedNodeName);
+        if (_verboseLogging)
+        {
+            Debug.Log("Complete:" + completedNodeName);
+        }
     }
 
     private void CommandHandler(Command command)
@@ -116,7 +132,10 @@ public sealed class YarnCustomDialogueRunner : MonoBehaviour
         // HandleCommand
         // https://github.com/YarnSpinnerTool/YarnSpinner-Unity/blob/main/Runtime/DialogueRunner.cs#L856
 
-        Debug.Log(command.Text);
+        if (_verboseLogging)
+        {
+            Debug.Log(command.Text);
+        }
 
         var args = DialogueRunner.SplitCommandText(command.Text).ToArray();
 
@@ -124,6 +143,8 @@ public sealed class YarnCustomDialogueRunner : MonoBehaviour
         {
             Debug.Log(args[1]);
         }
+
+        _dialogue.Continue();
     }
 
     private void PrepareForLinesHandler(IEnumerable<string> lineIDs)
@@ -147,10 +168,7 @@ public sealed class YarnCustomDialogueRunner : MonoBehaviour
     {
         _options = optionSet.Options;
 
-        for (int i = 0; i < _messages.Count; i++)
-        {
-            Debug.Log(_messages[i]);
-        }
+        var optionList = new List<string>();
 
         for (int i = 0; i < _options.Length; i++)
         {
@@ -158,12 +176,28 @@ public sealed class YarnCustomDialogueRunner : MonoBehaviour
             if (option.IsAvailable)
             {
                 var optionText = _lineProvider.GetLocalizedLine(option.Line).RawText;
-                Debug.Log($"{i + 1}: {optionText}");
+                optionList.Add(optionText);
             }
         }
+
+        if (_verboseLogging)
+        {
+            for (int i = 0; i < _messages.Count; i++)
+            {
+                Debug.Log(_messages[i]);
+            }
+
+            for (int i = 0; i < optionList.Count; i++)
+            {
+                Debug.Log($"{i + 1}: {optionList[i]}");
+            }
+        }
+
+        var tags = _dialogue.GetTagsForNode(_dialogue.CurrentNode).ToList();
+        _dialogueView.ShowNode(tags, _messages, optionList);
     }
 
-    private void OptionClicked(int index)
+    public void OptionClicked(int index)
     {
         if (index < _options.Length)
         {

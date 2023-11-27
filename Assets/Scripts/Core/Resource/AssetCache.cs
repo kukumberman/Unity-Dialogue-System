@@ -41,4 +41,9 @@ public class AssetCache<T>
 
         return false;
     }
+
+    public bool TryAdd(LoadedAsset<T> asset)
+    {
+        return _cacheMap.TryAdd(asset.FullPath, asset);
+    }
 }

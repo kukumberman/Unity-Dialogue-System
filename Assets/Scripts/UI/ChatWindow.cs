@@ -106,7 +106,7 @@ public sealed class ChatWindow : BaseWindow
         CreateNode(node);
     }
 
-    private void Clear()
+    public void Clear()
     {
         var toRemove = new List<VisualElement>();
         toRemove.AddRange(_bodyEntriesContainer.Children());
@@ -117,6 +117,38 @@ public sealed class ChatWindow : BaseWindow
             var element = toRemove[i];
             element.RemoveFromHierarchy();
             toRemove.RemoveAt(i);
+        }
+    }
+
+    public void AddMessageWithText(string text)
+    {
+        var label = CreateLabel(text);
+        _bodyEntriesContainer.Add(label);
+    }
+
+    public void AddMessageWithSprite(Sprite sprite)
+    {
+        var element = new VisualElement();
+
+        element.style.unityBackgroundScaleMode = new StyleEnum<ScaleMode>(ScaleMode.StretchToFill);
+        element.style.backgroundImage = new StyleBackground(sprite);
+
+        var parentWidth = _bodyEntriesContainer.resolvedStyle.width;
+        var aspectRatio = sprite.rect.width / sprite.rect.height;
+        var height = parentWidth / aspectRatio;
+
+        element.style.width = new Length(parentWidth, LengthUnit.Pixel);
+        element.style.height = new Length(height, LengthUnit.Pixel);
+
+        _bodyEntriesContainer.Add(element);
+    }
+
+    public void AddOptions(IList<string> options)
+    {
+        for (int i = 0, length = options.Count; i < length; i++)
+        {
+            var button = CreateChoiceButton(options[i], i);
+            _choiceEntriesContainer.Add(button);
         }
     }
 
@@ -136,7 +168,7 @@ public sealed class ChatWindow : BaseWindow
 
             if (element is TextElement textElement)
             {
-                var label = CreateLabel(textElement);
+                var label = CreateLabel(textElement.Value);
                 _bodyEntriesContainer.Add(label);
             }
             else if (element is ImageElement imageElement)
@@ -187,11 +219,11 @@ public sealed class ChatWindow : BaseWindow
         profileText = character.Title;
     }
 
-    private static Label CreateLabel(TextElement textElement)
+    private static Label CreateLabel(string text)
     {
         var label = new Label();
         label.enableRichText = true;
-        label.text = textElement.Value;
+        label.text = text;
 
         label.AddToClassList("text-element");
 
