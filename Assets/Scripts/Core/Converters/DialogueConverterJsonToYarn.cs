@@ -15,10 +15,14 @@ public sealed class DialogueConverterJsonToYarn
     >[]
     {
         new(" ", "_"),
-        new("-", "_"),
-        new("!", ""),
-        new("?", ""),
-        new("'", ""),
+        new("-", "_0x2D_"),
+        new("!", "_0x21_"),
+        new("?", "_0x3F_"),
+        new("'", "_0x27_"),
+        new("(", "_0x28_"),
+        new(")", "_0x29_"),
+        new(",", "_0x2C_"),
+        new("/", "_0x2F_"),
     };
 
     public string ConvertRawText(string text)
@@ -94,7 +98,7 @@ public sealed class DialogueConverterJsonToYarn
         return b64;
     }
 
-    private static string YarnStringifyNode(RuntimeNode runtimeNode, Vector2Int position)
+    public static string YarnStringifyNode(RuntimeNode runtimeNode, Vector2Int position)
     {
         var sb = new StringBuilder();
 
@@ -133,6 +137,11 @@ public sealed class DialogueConverterJsonToYarn
         {
             var p = ReplacementPairs[i];
             id = id.Replace(p.Key, p.Value);
+        }
+
+        if (char.IsNumber(id[0]))
+        {
+            id = "_" + id;
         }
 
         return id;

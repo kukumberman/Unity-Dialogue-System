@@ -50,4 +50,22 @@ public class DialogueConverterBehaviour : MonoBehaviour
             Debug.LogWarning("No output path specified");
         }
     }
+
+    [ContextMenu(nameof(ConvertTweeToYarn))]
+    private void ConvertTweeToYarn()
+    {
+        var twee = File.ReadAllText(_pathToRawText);
+
+        var converter = new StoryConverterTweeToYarn();
+        var result = converter.ConvertRawText(twee);
+
+        if (!string.IsNullOrEmpty(_pathToOutput))
+        {
+            File.WriteAllText(_pathToOutput, result);
+        }
+        else
+        {
+            Debug.LogWarning("No output path specified");
+        }
+    }
 }
