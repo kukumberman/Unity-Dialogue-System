@@ -12,6 +12,9 @@ public sealed class YarnCustomDialogueRunner : MonoBehaviour
     private const string kNodeIdCustomData = "CustomData";
 
     [SerializeField]
+    private string[] _yarnSourceFiles;
+
+    [SerializeField]
     private YarnProject _project;
 
     [SerializeField]
@@ -39,6 +42,21 @@ public sealed class YarnCustomDialogueRunner : MonoBehaviour
 
     private async void Start()
     {
+        if (_project == null)
+        {
+            var yarnParser = new YarnRuntimeParser();
+            for (int i = 0; i < _yarnSourceFiles.Length; i++)
+            {
+                var source = System.IO.File.ReadAllText(_yarnSourceFiles[i]);
+                var fileName = System.IO.Path.GetFileName(_yarnSourceFiles[i]);
+                yarnParser.AddSourceFile(source, fileName);
+            }
+
+            var yarnProject = yarnParser.CreateProject();
+            yarnProject.name = System.IO.Path.GetFileNameWithoutExtension(_yarnSourceFiles[0]);
+            _project = yarnProject;
+        }
+
         _lineProvider = gameObject.AddComponent<TextLineProvider>();
         _variableStorage = gameObject.AddComponent<InMemoryVariableStorage>();
 

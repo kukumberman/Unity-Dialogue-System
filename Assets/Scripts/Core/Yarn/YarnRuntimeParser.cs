@@ -13,10 +13,52 @@ public sealed class YarnRuntimeParser
 {
     private CompilationResult _compilationResult;
 
-    public YarnProject CreateProject(string text)
+    public readonly List<CompilationJob.File> _files = new();
+
+    public YarnRuntimeParser AddSourceFile(string source, string fileName = null)
     {
-        var compilationJob = CompilationJob.CreateFromString("fileName!", text);
+        _files.Add(
+            new CompilationJob.File
+            {
+                Source = source,
+                FileName = !string.IsNullOrEmpty(fileName)
+                    ? fileName
+                    : string.Format("{0}.yarn", _files.Count)
+            }
+        );
+        return this;
+    }
+
+    public YarnProject CreateProject()
+    {
+        var compilationJob = new CompilationJob { Files = _files, };
+
         _compilationResult = Compiler.Compile(compilationJob);
+
+        var errors = _compilationResult.Diagnostics.Where(
+            d => d.Severity == Diagnostic.DiagnosticSeverity.Error
+        );
+        if (errors.Count() > 0)
+        {
+            var errorGroups = errors.GroupBy(e => e.FileName);
+            foreach (var errorGroup in errorGroups)
+            {
+                var errorMessages = errorGroup.Select(e => e.ToString()).ToList();
+
+                foreach (var error in errorGroup)
+                {
+                    var relativeErrorFileName = error.FileName;
+                    Debug.LogError(
+                        $"Error compiling <a href=\"{relativeErrorFileName}\">{relativeErrorFileName}</a> line {error.Range.Start.Line + 1}: {error.Message}"
+                    );
+                }
+            }
+        }
+
+        if (_compilationResult.Program == null)
+        {
+            throw new Exception("Failed to compile program");
+        }
 
         var projectAsset = ScriptableObject.CreateInstance<YarnProject>();
         projectAsset.baseLocalization = null;
