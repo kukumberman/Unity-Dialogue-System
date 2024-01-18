@@ -12,6 +12,9 @@ public class DialogueConverterBehaviour : MonoBehaviour
     [SerializeField]
     private string _pathToOutput;
 
+    [SerializeField]
+    private Vector2 _scaleSize = new Vector2(2.0f, 1.5f);
+
     [ContextMenu(nameof(FillPathInput))]
     private void FillPathInput()
     {
@@ -57,6 +60,8 @@ public class DialogueConverterBehaviour : MonoBehaviour
         var twee = File.ReadAllText(_pathToRawText);
 
         var converter = new StoryConverterTweeToYarn();
+        converter.ScaleSize = _scaleSize;
+
         var result = converter.ConvertRawText(twee);
 
         if (!string.IsNullOrEmpty(_pathToOutput))

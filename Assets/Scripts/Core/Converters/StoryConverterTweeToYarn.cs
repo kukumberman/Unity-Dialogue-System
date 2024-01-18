@@ -1,10 +1,11 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
 public sealed class StoryConverterTweeToYarn
 {
+    public Vector2 ScaleSize = new Vector2(1.0f, 1.0f);
+
     public string ConvertRawText(string text)
     {
         var sb = new StringBuilder();
@@ -29,7 +30,9 @@ public sealed class StoryConverterTweeToYarn
             var runtimeNode = parser.ParseNode(passage.Name, passage.Text, false);
             runtimeNode.Tags = new List<string>(passage.Tags);
 
-            var position = new Vector2Int(passage.Left, passage.Top);
+            var passagePosition = new Vector2(passage.Left, passage.Top);
+            passagePosition.Scale(ScaleSize);
+            var position = Vector2Int.FloorToInt(passagePosition);
             sb.Append(DialogueConverterJsonToYarn.YarnStringifyNode(runtimeNode, position));
         }
 
